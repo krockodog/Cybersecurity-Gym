@@ -1,33 +1,22 @@
-import { useState, useCallback, useRef } from 'react';
-
-const ELEVENLABS_API_KEY = 'sk_75f0f2d5116025abf0a9a1f82dec04670fb402cc4e23a646';
-const ELEVENLABS_API_URL = 'https://api.elevenlabs.io/v1/text-to-speech';
-const DEFAULT_VOICE_ID = '21m00Tcm4TlvDq8ikWAM'; // Rachel
-
-/** Map each professor to a unique ElevenLabs voice */
-const PROFESSOR_VOICES: Record<string, string> = {
-  cipher: 'ErXwobaYiN019PkySvjV',       // Antoni - male, challenging
-  shield: 'AZnzlk1XvdvUeBnXmlld',       // Domi - female, calm/protective
-  recon: 'VR6AewLTigWG4xSOukaG',        // Arnold - male, analytical
-  codemaster: 'TxGEqnHWrfWFTfGW9XjX',   // Josh - male, practical
-  sage: '21m00Tcm4TlvDq8ikWAM',         // Rachel - female, wise
-  fixit: 'MF3mGyEYCl7XYWbV9V6O',        // Elli - female, encouraging
-  guardian: 'EXAVITQu4vr4xnSDxMaL',     // Bella - female, cautious
-  netrunner: 'ErXwobaYiN019PkySvjV',    // Antoni - male, technical
-  benny: 'TxGEqnHWrfWFTfGW9XjX',        // Josh - male, patient
-};
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface TTSState {
   speaking: boolean;
   loading: boolean;
 }
 
+const PREFERRED_LANG = 'de';
+const SPEECH_RATE = 0.9;
+const CHROME_KEEPALIVE_MS = 10_000;
+const START_WATCHDOG_MS = 1_000;
+
+/** Latest speak() across every useTTS instance. speechSynthesis itself is global. */
+let activeSpeakToken = 0;
+
 /**
- * Custom hook for text-to-speech using ElevenLabs API.
- * Falls back to Web Speech API if ElevenLabs fails.
- *
- * @param professorId - Optional professor ID for voice mapping
- * @returns TTS controls and state
+ * Text-to-speech via the browser Web Speech API.
+ * A German voice is preferred. When the browser exposes several, `professorId`
+ * picks among them. Otherwise the browser default voice is used.
  */
 export function useTTS(professorId?: string) {
   const [state, setState] = useState<TTSState>({
@@ -35,122 +24,189 @@ export function useTTS(professorId?: string) {
     loading: false,
   });
 
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const abortRef = useRef<AbortController | null>(null);
+  const requestIdRef = useRef(0);
+  const keepAliveRef = useRef<number | null>(null);
+  const watchdogRef = useRef<number | null>(null);
 
-  /** Determine the voice ID based on professor mapping */
-  const getVoiceId = useCallback((): string => {
-    if (professorId && PROFESSOR_VOICES[professorId]) {
-      return PROFESSOR_VOICES[professorId];
+  const clearKeepAlive = useCallback(() => {
+    if (keepAliveRef.current !== null) {
+      window.clearInterval(keepAliveRef.current);
+      keepAliveRef.current = null;
     }
-    return DEFAULT_VOICE_ID;
-  }, [professorId]);
-
-  /** Fallback to Web Speech API when ElevenLabs fails */
-  const speakWithWebSpeech = useCallback((text: string) => {
-    if (typeof window === 'undefined' || !window.speechSynthesis) return;
-
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    const voices = window.speechSynthesis.getVoices();
-    const deVoice = voices.find((v) => v.lang.startsWith('de'));
-    const enVoice = voices.find((v) => v.lang.startsWith('en'));
-    utterance.voice = deVoice || enVoice || voices[0] || null;
-    utterance.rate = 0.9;
-    utterance.pitch = 1.0;
-    utterance.volume = 1.0;
-    utterance.onstart = () => setState({ speaking: true, loading: false });
-    utterance.onend = () => setState({ speaking: false, loading: false });
-    utterance.onerror = () => setState({ speaking: false, loading: false });
-    window.speechSynthesis.speak(utterance);
   }, []);
 
-  /** Stop any ongoing speech or audio playback */
+  const clearWatchdog = useCallback(() => {
+    if (watchdogRef.current !== null) {
+      window.clearTimeout(watchdogRef.current);
+      watchdogRef.current = null;
+    }
+  }, []);
+
   const stop = useCallback(() => {
-    if (abortRef.current) {
-      abortRef.current.abort();
-      abortRef.current = null;
-    }
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.src = '';
-      audioRef.current = null;
-    }
-    if (typeof window !== 'undefined' && window.speechSynthesis) {
+    requestIdRef.current += 1;
+    activeSpeakToken += 1;
+    clearWatchdog();
+    clearKeepAlive();
+    if (isSpeechSynthesisAvailable()) {
       window.speechSynthesis.cancel();
     }
     setState({ speaking: false, loading: false });
+  }, [clearKeepAlive, clearWatchdog]);
+
+  useEffect(() => {
+    if (!isSpeechSynthesisAvailable()) return;
+
+    const synth = window.speechSynthesis;
+    // Chrome leaves getVoices() empty until this event has fired at least once.
+    const primeVoices = () => {
+      synth.getVoices();
+    };
+    primeVoices();
+    synth.addEventListener('voiceschanged', primeVoices);
+
+    return () => {
+      synth.removeEventListener('voiceschanged', primeVoices);
+      requestIdRef.current += 1;
+      activeSpeakToken += 1;
+      if (watchdogRef.current !== null) {
+        window.clearTimeout(watchdogRef.current);
+        watchdogRef.current = null;
+      }
+      if (keepAliveRef.current !== null) {
+        window.clearInterval(keepAliveRef.current);
+        keepAliveRef.current = null;
+      }
+      synth.cancel();
+    };
   }, []);
 
-  /**
-   * Speak the given text using ElevenLabs TTS.
-   * Falls back to Web Speech API on error.
-   */
   const speak = useCallback(
-    async (text: string) => {
-      if (!text.trim()) return;
+    (text: string): Promise<void> => {
+      const trimmed = text.trim();
+      if (!trimmed) return Promise.resolve();
 
-      // Stop any ongoing playback
-      stop();
+      if (!isSpeechSynthesisAvailable()) {
+        console.warn('[useTTS] speechSynthesis is not available in this browser.');
+        setState({ speaking: false, loading: false });
+        return Promise.resolve();
+      }
 
+      const synth = window.speechSynthesis;
+      clearWatchdog();
+      clearKeepAlive();
+      const requestId = requestIdRef.current + 1;
+      requestIdRef.current = requestId;
+      const token = activeSpeakToken + 1;
+      activeSpeakToken = token;
+      synth.cancel();
       setState({ speaking: false, loading: true });
+      let awaitingStart = true;
 
-      try {
-        const voiceId = getVoiceId();
-        const abortController = new AbortController();
-        abortRef.current = abortController;
+      const finishAwaitingStart = () => {
+        awaitingStart = false;
+        clearWatchdog();
+      };
 
-        const response = await fetch(`${ELEVENLABS_API_URL}/${voiceId}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'xi-api-key': ELEVENLABS_API_KEY,
-          },
-          body: JSON.stringify({
-            text: text.slice(0, 5000), // ElevenLabs limit safety
-            model_id: 'eleven_monolingual_v1',
-            voice_settings: {
-              stability: 0.5,
-              similarity_boost: 0.5,
-            },
-          }),
-          signal: abortController.signal,
-        });
-
-        if (!response.ok) {
-          throw new Error(`ElevenLabs API error: ${response.status} ${response.statusText}`);
+      const utterance = new SpeechSynthesisUtterance(trimmed);
+      const voice = selectVoice(synth.getVoices(), professorId);
+      if (voice) {
+        try {
+          utterance.voice = voice;
+          utterance.lang = voice.lang || 'de-DE';
+        } catch (error) {
+          console.warn('[useTTS] Selected voice could not be applied:', error);
+          utterance.lang = 'de-DE';
         }
+      } else {
+        utterance.lang = 'de-DE';
+      }
+      utterance.rate = SPEECH_RATE;
+      utterance.pitch = 1;
+      utterance.volume = 1;
 
-        const blob = await response.blob();
-        const url = URL.createObjectURL(blob);
-        const audio = new Audio(url);
-        audioRef.current = audio;
+      const startKeepAlive = () => {
+        if (keepAliveRef.current !== null) return;
+        keepAliveRef.current = window.setInterval(() => {
+          if (requestId !== requestIdRef.current || token !== activeSpeakToken) return;
+          if (!window.speechSynthesis.speaking) return;
+          // Chrome stops long utterances after about 15s unless playback is nudged.
+          window.speechSynthesis.pause();
+          window.speechSynthesis.resume();
+        }, CHROME_KEEPALIVE_MS);
+      };
 
-        audio.onplay = () => setState({ speaking: true, loading: false });
-        audio.onended = () => {
-          setState({ speaking: false, loading: false });
-          URL.revokeObjectURL(url);
-          audioRef.current = null;
-        };
-        audio.onerror = () => {
-          setState({ speaking: false, loading: false });
-          URL.revokeObjectURL(url);
-          audioRef.current = null;
-        };
-
-        await audio.play();
-      } catch (error) {
-        // AbortError means user stopped manually — don't fallback
-        if (error instanceof DOMException && error.name === 'AbortError') {
+      utterance.onstart = () => {
+        if (requestId !== requestIdRef.current) return;
+        finishAwaitingStart();
+        if (token !== activeSpeakToken) {
+          clearKeepAlive();
           setState({ speaking: false, loading: false });
           return;
         }
+        setState({ speaking: true, loading: false });
+        startKeepAlive();
+      };
 
-        console.warn('[useTTS] ElevenLabs failed, falling back to Web Speech API:', error);
-        speakWithWebSpeech(text);
-      }
+      utterance.onend = () => {
+        if (requestId !== requestIdRef.current) return;
+        finishAwaitingStart();
+        clearKeepAlive();
+        setState({ speaking: false, loading: false });
+      };
+
+      utterance.onerror = (event) => {
+        if (requestId !== requestIdRef.current) return;
+        finishAwaitingStart();
+        clearKeepAlive();
+        setState({ speaking: false, loading: false });
+        if (event.error !== 'canceled' && event.error !== 'interrupted') {
+          console.warn('[useTTS] speechSynthesis error:', event.error);
+        }
+      };
+
+      // cancel() and speak() in the same turn are dropped by Chrome.
+      window.setTimeout(() => {
+        if (requestId !== requestIdRef.current) return;
+        if (token !== activeSpeakToken) {
+          finishAwaitingStart();
+          setState({ speaking: false, loading: false });
+          return;
+        }
+        try {
+          synth.speak(utterance);
+        } catch (error) {
+          if (requestId !== requestIdRef.current) return;
+          finishAwaitingStart();
+          clearKeepAlive();
+          setState({ speaking: false, loading: false });
+          console.warn('[useTTS] Failed to start speechSynthesis:', error);
+          return;
+        }
+
+        // Fires only while this utterance is still waiting for onstart.
+        // onend/onerror clear it. A newer speak() from any button takes the token,
+        // so this timer cannot mark a finished button as speaking.
+        watchdogRef.current = window.setTimeout(() => {
+          watchdogRef.current = null;
+          if (!awaitingStart || requestId !== requestIdRef.current) return;
+          finishAwaitingStart();
+          if (token !== activeSpeakToken) {
+            setState({ speaking: false, loading: false });
+            return;
+          }
+          if (synth.speaking || synth.pending) {
+            setState({ speaking: true, loading: false });
+            startKeepAlive();
+            return;
+          }
+          console.warn('[useTTS] speechSynthesis did not start.');
+          setState({ speaking: false, loading: false });
+        }, START_WATCHDOG_MS);
+      }, 0);
+
+      return Promise.resolve();
     },
-    [getVoiceId, stop, speakWithWebSpeech]
+    [clearKeepAlive, clearWatchdog, professorId],
   );
 
   return {
@@ -159,4 +215,35 @@ export function useTTS(professorId?: string) {
     speak,
     stop,
   };
+}
+
+function isSpeechSynthesisAvailable(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    'speechSynthesis' in window &&
+    typeof window.SpeechSynthesisUtterance === 'function'
+  );
+}
+
+function selectVoice(
+  voices: SpeechSynthesisVoice[],
+  professorId?: string,
+): SpeechSynthesisVoice | null {
+  const lang = (voice: SpeechSynthesisVoice) => voice.lang.toLowerCase().replace('_', '-');
+  const german = voices.filter((voice) => lang(voice).startsWith(PREFERRED_LANG));
+  if (german.length > 0) {
+    if (!professorId || german.length === 1) {
+      return german.find((voice) => voice.default) ?? german[0];
+    }
+    return german[stableIndex(professorId, german.length)];
+  }
+  return voices.find((voice) => voice.default) ?? voices[0] ?? null;
+}
+
+function stableIndex(value: string, length: number): number {
+  let hash = 0;
+  for (let i = 0; i < value.length; i += 1) {
+    hash = (hash + value.charCodeAt(i)) >>> 0;
+  }
+  return hash % length;
 }

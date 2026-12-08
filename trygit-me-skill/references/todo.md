@@ -13,12 +13,10 @@
   - CompTIA CASP+ CAS-004 (new questions needed)
 - **Effort:** Medium (requires BundlesDigest login + HTML scraping)
 
-### ElevenLabs TTS Integration
-- **Status:** Web Speech API is working but quality is limited
-- **Action:** Replace Web Speech API with ElevenLabs API for professional voices
-- **API Key:** User provided `sk_75f0f2d5116025abf0a9a1f82dec04670fb402cc4e23a646` (previously showed "Free Tier disabled")
-- **Note:** Check if ElevenLabs free tier is available again or use alternative voice services
-- **Effort:** Low (API integration is straightforward)
+### Text-to-Speech
+- **Status:** Browser Web Speech API (`speechSynthesis`). No API key.
+- **Action:** Prefer a German voice; otherwise use the browser default voice.
+- **API Key:** `<removed>`
 
 ### AI Agent Intercommunication
 - **Status:** Planned, not implemented
