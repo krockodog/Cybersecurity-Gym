@@ -32,7 +32,7 @@
 - AI Teacher personas for each domain
 - 80/20 hint system showing key concepts per question
 - PBQ visualizations with interactive network diagrams
-- TTS audio explanations via ElevenLabs
+- TTS audio explanations via the browser Web Speech API
 - Gamification: XP, levels, streaks, badges
 - Progress tracking per domain
 - Exam simulator with timer

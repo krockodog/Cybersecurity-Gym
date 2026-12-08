@@ -813,26 +813,11 @@ Umfassende Pruefungsvorbereitung mit 3 vorgefertigten Studienplaenen und Live-Co
 
 | Feature | Beschreibung |
 |:--------|:-------------|
-| **ElevenLabs TTS** | Premium-Sprachausgabe ueber ElevenLabs API mit 9 professor-spezifischen Stimmen |
-| **Professor-Voices** | Jeder Professor hat eine eigene ElevenLabs-Stimme (Antoni, Domi, Rachel, Josh, Bella, Elli, Arnold) |
-| **Web Speech Fallback** | Automatischer Fallback auf Browser-TTS wenn ElevenLabs fehlschlaegt |
+| **Web Speech TTS** | Kostenlose Sprachausgabe ueber `speechSynthesis`, ohne API-Key |
+| **Deutsche Stimme** | Bevorzugt eine deutsche Stimme, sonst die Standardstimme des Browsers |
 | **Voice Input** | Spracheingabe im Tutor per Web Speech API (Mikrofon) |
 | **SpeakerButton** | Universelle TTS-Komponente in Quiz, Tutor, Flashcards, LPI1, Linux+ |
-| **Abort-Steuerung** | Laufende Sprachausgabe jederzeit stoppbar (AbortController) |
-
-**ElevenLabs Voice-Mapping:**
-
-| Professor | Voice | Charakter |
-|:----------|:------|:----------|
-| Professor Cipher | Antoni | Herausfordernd, maennlich |
-| Agent Shield | Domi | Ruhig, schuetzend, weiblich |
-| Dr. Recon | Arnold | Analytisch, maennlich |
-| Code Master | Josh | Praktisch, maennlich |
-| Director Sage | Rachel | Weise, weiblich |
-| Professor Fixit | Elli | Ermutigend, weiblich |
-| Professor Guardian | Bella | Vorsichtig, weiblich |
-| NetRunner | Antoni | Technisch, maennlich |
-| Benny | Josh | Geduldig, maennlich |
+| **Stop** | Laufende Sprachausgabe jederzeit stoppbar |
 
 ---
 
@@ -952,8 +937,7 @@ Alle PBQ-Komponenten werden per `React.lazy()` geladen und mit `Suspense` gerend
 |:------------|:-------------|
 | **Ollama** | Lokales LLM-Hosting (localhost:11434) — keine Cloud noetig |
 | **OpenRouter** | Cloud-LLM-Provider mit 6 kostenlosen Modellen |
-| **ElevenLabs** | Premium Text-to-Speech mit 9 professor-spezifischen Stimmen |
-| **Web Speech API** | Browser-native Spracheingabe (STT) und Fallback-Sprachausgabe (TTS) |
+| **Web Speech API** | Browser-native Spracheingabe (STT) und Sprachausgabe (TTS), ohne API-Key |
 
 ### State-Management
 
@@ -1073,7 +1057,7 @@ Cybersecurity-Gym/
 │   │   │   ├── tutor-data.ts           # 16 Tutoren (Theorie + Praxis)
 │   │   │   └── organizer-data.ts       # 8 KI-Organizer-Definitionen
 │   │   ├── hooks/
-│   │   │   ├── useTTS.ts              # ElevenLabs + Web Speech API
+│   │   │   ├── useTTS.ts              # Web Speech API (deutsche Stimme bevorzugt)
 │   │   │   └── use-mobile.ts          # Mobile-Viewport-Erkennung
 │   │   ├── lib/
 │   │   │   └── utils.ts               # cn() — clsx + tailwind-merge
