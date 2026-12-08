@@ -171,15 +171,16 @@ const cardVariants = {
 /* ═══════════════════════ SPEAKER BUTTON ═══════════════════════ */
 
 function SpeakerButton({ text, label }: { text: string; label?: string }) {
-  const { speaking, speak, stop } = useTTS();
+  const { speaking, loading, speak, stop } = useTTS();
   const isSpeaking = speaking && label ? true : speaking;
+  const busy = isSpeaking || loading;
   return (
     <button
-      onClick={() => speaking ? stop() : speak(text)}
+      onClick={() => busy ? stop() : speak(text)}
       className="p-2 rounded-lg border border-[#1a2d45] hover:border-[#00d4ff] hover:text-[#00d4ff] transition-all text-[#7da0c4]"
-      title={speaking ? "Stop" : "Read aloud"}
+      title={busy ? "Stop" : "Read aloud"}
     >
-      {speaking ? <VolumeX size={18} className="animate-pulse text-[#ff3366]" /> : <Volume2 size={18} />}
+      {busy ? <VolumeX size={18} className="animate-pulse text-[#ff3366]" /> : <Volume2 size={18} />}
     </button>
   );
 }
@@ -187,7 +188,7 @@ function SpeakerButton({ text, label }: { text: string; label?: string }) {
 /* ═══════════════════════ MAIN COMPONENT ═══════════════════════ */
 
 export default function LPI1Room() {
-  const { speaking, speak, stop } = useTTS();
+  const { speaking, loading, speak, stop } = useTTS();
   const [quizData, setQuizData] = useState<QuizData | null>(null);
   const [mastery, setMastery] = useState(0);
   const [answered, setAnswered] = useState(0);
@@ -460,10 +461,10 @@ export default function LPI1Room() {
                 </div>
                 <button
                   className="absolute top-3 right-3 p-2 rounded-lg border border-[#1a2d45] hover:border-[#00d4ff] hover:text-[#00d4ff] transition-all text-[#7da0c4]"
-                  title={speaking ? "Stop" : "Read aloud"}
-                  onClick={() => speaking ? stop() : speak(welcomeText)}
+                  title={speaking || loading ? "Stop" : "Read aloud"}
+                  onClick={() => speaking || loading ? stop() : speak(welcomeText)}
                 >
-                  {speaking ? <VolumeX size={16} className="animate-pulse text-[#00ff41]" /> : <Volume2 size={16} />}
+                  {speaking || loading ? <VolumeX size={16} className="animate-pulse text-[#00ff41]" /> : <Volume2 size={16} />}
                 </button>
               </motion.div>
             </div>

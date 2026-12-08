@@ -27,6 +27,7 @@ export function useTTS(professorId?: string) {
   const requestIdRef = useRef(0);
   const keepAliveRef = useRef<number | null>(null);
   const watchdogRef = useRef<number | null>(null);
+  const ownedTokenRef = useRef(0);
 
   const clearKeepAlive = useCallback(() => {
     if (keepAliveRef.current !== null) {
@@ -42,16 +43,23 @@ export function useTTS(professorId?: string) {
     }
   }, []);
 
-  const stop = useCallback(() => {
-    requestIdRef.current += 1;
+  const cancelIfOwner = useCallback(() => {
+    const owned = ownedTokenRef.current;
+    if (owned === 0 || owned !== activeSpeakToken) return;
     activeSpeakToken += 1;
-    clearWatchdog();
-    clearKeepAlive();
+    ownedTokenRef.current = 0;
     if (isSpeechSynthesisAvailable()) {
       window.speechSynthesis.cancel();
     }
+  }, []);
+
+  const stop = useCallback(() => {
+    requestIdRef.current += 1;
+    clearWatchdog();
+    clearKeepAlive();
+    cancelIfOwner();
     setState({ speaking: false, loading: false });
-  }, [clearKeepAlive, clearWatchdog]);
+  }, [cancelIfOwner, clearKeepAlive, clearWatchdog]);
 
   useEffect(() => {
     if (!isSpeechSynthesisAvailable()) return;
@@ -67,7 +75,6 @@ export function useTTS(professorId?: string) {
     return () => {
       synth.removeEventListener('voiceschanged', primeVoices);
       requestIdRef.current += 1;
-      activeSpeakToken += 1;
       if (watchdogRef.current !== null) {
         window.clearTimeout(watchdogRef.current);
         watchdogRef.current = null;
@@ -76,7 +83,12 @@ export function useTTS(professorId?: string) {
         window.clearInterval(keepAliveRef.current);
         keepAliveRef.current = null;
       }
-      synth.cancel();
+      const owned = ownedTokenRef.current;
+      if (owned !== 0 && owned === activeSpeakToken) {
+        activeSpeakToken += 1;
+        ownedTokenRef.current = 0;
+        synth.cancel();
+      }
     };
   }, []);
 
@@ -98,6 +110,7 @@ export function useTTS(professorId?: string) {
       requestIdRef.current = requestId;
       const token = activeSpeakToken + 1;
       activeSpeakToken = token;
+      ownedTokenRef.current = token;
       synth.cancel();
       setState({ speaking: false, loading: true });
       let awaitingStart = true;
@@ -109,15 +122,23 @@ export function useTTS(professorId?: string) {
 
       const utterance = new SpeechSynthesisUtterance(trimmed);
       const voice = selectVoice(synth.getVoices(), professorId);
-      if (voice) {
+      const voiceLang = voice?.lang.toLowerCase().replace('_', '-') ?? '';
+      if (voice && voiceLang.startsWith(PREFERRED_LANG)) {
         try {
           utterance.voice = voice;
-          utterance.lang = voice.lang || 'de-DE';
+          utterance.lang = voice.lang;
         } catch (error) {
           console.warn('[useTTS] Selected voice could not be applied:', error);
           utterance.lang = 'de-DE';
         }
       } else {
+        if (voice) {
+          try {
+            utterance.voice = voice;
+          } catch (error) {
+            console.warn('[useTTS] Selected voice could not be applied:', error);
+          }
+        }
         utterance.lang = 'de-DE';
       }
       utterance.rate = SPEECH_RATE;
@@ -147,10 +168,15 @@ export function useTTS(professorId?: string) {
         startKeepAlive();
       };
 
+      const releaseOwnership = () => {
+        if (ownedTokenRef.current === token) ownedTokenRef.current = 0;
+      };
+
       utterance.onend = () => {
         if (requestId !== requestIdRef.current) return;
         finishAwaitingStart();
         clearKeepAlive();
+        releaseOwnership();
         setState({ speaking: false, loading: false });
       };
 
@@ -158,6 +184,7 @@ export function useTTS(professorId?: string) {
         if (requestId !== requestIdRef.current) return;
         finishAwaitingStart();
         clearKeepAlive();
+        releaseOwnership();
         setState({ speaking: false, loading: false });
         if (event.error !== 'canceled' && event.error !== 'interrupted') {
           console.warn('[useTTS] speechSynthesis error:', event.error);
@@ -178,6 +205,7 @@ export function useTTS(professorId?: string) {
           if (requestId !== requestIdRef.current) return;
           finishAwaitingStart();
           clearKeepAlive();
+          releaseOwnership();
           setState({ speaking: false, loading: false });
           console.warn('[useTTS] Failed to start speechSynthesis:', error);
           return;
@@ -190,7 +218,7 @@ export function useTTS(professorId?: string) {
           watchdogRef.current = null;
           if (!awaitingStart || requestId !== requestIdRef.current) return;
           finishAwaitingStart();
-          if (token !== activeSpeakToken) {
+          if (token !== activeSpeakToken || ownedTokenRef.current !== token) {
             setState({ speaking: false, loading: false });
             return;
           }
