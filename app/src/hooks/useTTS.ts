@@ -8,6 +8,10 @@ interface TTSState {
 const PREFERRED_LANG = 'de';
 const SPEECH_RATE = 0.9;
 const CHROME_KEEPALIVE_MS = 10_000;
+const START_WATCHDOG_MS = 1_000;
+
+/** Latest speak() across every useTTS instance. speechSynthesis itself is global. */
+let activeSpeakToken = 0;
 
 /**
  * Text-to-speech via the browser Web Speech API.
@@ -22,6 +26,7 @@ export function useTTS(professorId?: string) {
 
   const requestIdRef = useRef(0);
   const keepAliveRef = useRef<number | null>(null);
+  const watchdogRef = useRef<number | null>(null);
 
   const clearKeepAlive = useCallback(() => {
     if (keepAliveRef.current !== null) {
@@ -30,14 +35,23 @@ export function useTTS(professorId?: string) {
     }
   }, []);
 
+  const clearWatchdog = useCallback(() => {
+    if (watchdogRef.current !== null) {
+      window.clearTimeout(watchdogRef.current);
+      watchdogRef.current = null;
+    }
+  }, []);
+
   const stop = useCallback(() => {
     requestIdRef.current += 1;
+    activeSpeakToken += 1;
+    clearWatchdog();
     clearKeepAlive();
     if (isSpeechSynthesisAvailable()) {
       window.speechSynthesis.cancel();
     }
     setState({ speaking: false, loading: false });
-  }, [clearKeepAlive]);
+  }, [clearKeepAlive, clearWatchdog]);
 
   useEffect(() => {
     if (!isSpeechSynthesisAvailable()) return;
@@ -53,6 +67,11 @@ export function useTTS(professorId?: string) {
     return () => {
       synth.removeEventListener('voiceschanged', primeVoices);
       requestIdRef.current += 1;
+      activeSpeakToken += 1;
+      if (watchdogRef.current !== null) {
+        window.clearTimeout(watchdogRef.current);
+        watchdogRef.current = null;
+      }
       if (keepAliveRef.current !== null) {
         window.clearInterval(keepAliveRef.current);
         keepAliveRef.current = null;
@@ -73,11 +92,20 @@ export function useTTS(professorId?: string) {
       }
 
       const synth = window.speechSynthesis;
+      clearWatchdog();
+      clearKeepAlive();
       const requestId = requestIdRef.current + 1;
       requestIdRef.current = requestId;
-      clearKeepAlive();
+      const token = activeSpeakToken + 1;
+      activeSpeakToken = token;
       synth.cancel();
       setState({ speaking: false, loading: true });
+      let awaitingStart = true;
+
+      const finishAwaitingStart = () => {
+        awaitingStart = false;
+        clearWatchdog();
+      };
 
       const utterance = new SpeechSynthesisUtterance(trimmed);
       const voice = selectVoice(synth.getVoices(), professorId);
@@ -96,11 +124,10 @@ export function useTTS(professorId?: string) {
       utterance.pitch = 1;
       utterance.volume = 1;
 
-      utterance.onstart = () => {
-        if (requestId !== requestIdRef.current) return;
-        setState({ speaking: true, loading: false });
+      const startKeepAlive = () => {
+        if (keepAliveRef.current !== null) return;
         keepAliveRef.current = window.setInterval(() => {
-          if (requestId !== requestIdRef.current) return;
+          if (requestId !== requestIdRef.current || token !== activeSpeakToken) return;
           if (!window.speechSynthesis.speaking) return;
           // Chrome stops long utterances after about 15s unless playback is nudged.
           window.speechSynthesis.pause();
@@ -108,14 +135,28 @@ export function useTTS(professorId?: string) {
         }, CHROME_KEEPALIVE_MS);
       };
 
+      utterance.onstart = () => {
+        if (requestId !== requestIdRef.current) return;
+        finishAwaitingStart();
+        if (token !== activeSpeakToken) {
+          clearKeepAlive();
+          setState({ speaking: false, loading: false });
+          return;
+        }
+        setState({ speaking: true, loading: false });
+        startKeepAlive();
+      };
+
       utterance.onend = () => {
         if (requestId !== requestIdRef.current) return;
+        finishAwaitingStart();
         clearKeepAlive();
         setState({ speaking: false, loading: false });
       };
 
       utterance.onerror = (event) => {
         if (requestId !== requestIdRef.current) return;
+        finishAwaitingStart();
         clearKeepAlive();
         setState({ speaking: false, loading: false });
         if (event.error !== 'canceled' && event.error !== 'interrupted') {
@@ -126,35 +167,46 @@ export function useTTS(professorId?: string) {
       // cancel() and speak() in the same turn are dropped by Chrome.
       window.setTimeout(() => {
         if (requestId !== requestIdRef.current) return;
+        if (token !== activeSpeakToken) {
+          finishAwaitingStart();
+          setState({ speaking: false, loading: false });
+          return;
+        }
         try {
           synth.speak(utterance);
         } catch (error) {
           if (requestId !== requestIdRef.current) return;
+          finishAwaitingStart();
           clearKeepAlive();
           setState({ speaking: false, loading: false });
           console.warn('[useTTS] Failed to start speechSynthesis:', error);
           return;
         }
 
-        window.setTimeout(() => {
-          if (requestId !== requestIdRef.current) return;
-          if (synth.speaking || synth.pending) {
-            setState((current) =>
-              current.speaking ? current : { speaking: true, loading: false },
-            );
+        // Fires only while this utterance is still waiting for onstart.
+        // onend/onerror clear it. A newer speak() from any button takes the token,
+        // so this timer cannot mark a finished button as speaking.
+        watchdogRef.current = window.setTimeout(() => {
+          watchdogRef.current = null;
+          if (!awaitingStart || requestId !== requestIdRef.current) return;
+          finishAwaitingStart();
+          if (token !== activeSpeakToken) {
+            setState({ speaking: false, loading: false });
             return;
           }
-          setState((current) => {
-            if (!current.loading) return current;
-            console.warn('[useTTS] speechSynthesis did not start.');
-            return { speaking: false, loading: false };
-          });
-        }, 1000);
+          if (synth.speaking || synth.pending) {
+            setState({ speaking: true, loading: false });
+            startKeepAlive();
+            return;
+          }
+          console.warn('[useTTS] speechSynthesis did not start.');
+          setState({ speaking: false, loading: false });
+        }, START_WATCHDOG_MS);
       }, 0);
 
       return Promise.resolve();
     },
-    [clearKeepAlive, professorId],
+    [clearKeepAlive, clearWatchdog, professorId],
   );
 
   return {
