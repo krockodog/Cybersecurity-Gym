@@ -124,11 +124,13 @@ const CERT_DATABASES: Record<string, string> = {
   network: '/network_plus_database.json',
   aplus: '/aplus_database.json',
   lpi1: '/lpi1_database.json',
+  security801: '/security_plus_801_database.json',
 };
 
 const CERT_NAMES: Record<string, string> = {
   pentest: 'PenTest+ PT0-002',
   security: 'Security+ SY0-701',
+  security801: 'Security+ SY0-801',
   cysa: 'CySA+ CS0-003',
   casp: 'CASP+ CAS-004',
   network: 'Network+ N10-009',
@@ -458,8 +460,11 @@ export default function Quiz() {
   const [isLoading, setIsLoading] = useState(true);
 
   // -- Quiz state --
+  const initialModeParam = searchParams.get('mode');
   const [phase, setPhase] = useState<QuizPhase>('setup');
-  const [mode, setMode] = useState<QuizMode>('practice');
+  const [mode, setMode] = useState<QuizMode>(
+    initialModeParam === 'simulator' || initialModeParam === 'exam' ? initialModeParam : 'practice'
+  );
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<AnswerRecord[]>([]);
@@ -473,7 +478,10 @@ export default function Quiz() {
   const [hintCount, setHintCount] = useState(0);
   const maxHints = 5;
   const [questionCount, setQuestionCount] = useState(50);
-  const [selectedDomains, setSelectedDomains] = useState<string[]>([]);
+  const [selectedDomains, setSelectedDomains] = useState<string[]>(() => {
+    const d = searchParams.get('domain');
+    return d ? [d] : [];
+  });
   const [includePBQs, setIncludePBQs] = useState(false);
   const [audioOn, setAudioOn] = useState(false);
   const [direction, setDirection] = useState(0);
@@ -535,11 +543,11 @@ export default function Quiz() {
       const currentQ = questions[currentIndex];
       if (!currentQ) return;
 
-      // Number keys 1-5 select options
+      // Number keys 1-6 select options
       const num = parseInt(e.key);
       if (num >= 1 && num <= currentQ.options.length && !hasSubmitted) {
-        const letters = ['A', 'B', 'C', 'D', 'E'];
-        setSelectedOption(letters[num - 1]);
+        const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+        handleOptionSelect(letters[num - 1]);
       }
       // H for hint
       if (e.key === 'h' || e.key === 'H') {
@@ -716,11 +724,27 @@ export default function Quiz() {
     }
   }, [answers, currentIndex, goToQuestion]);
 
+  // -- Option selection (single & multiple select) --
+  const handleOptionSelect = (letter: string) => {
+    if (!currentQuestion) return;
+    if (currentQuestion.type === 'multiple_select') {
+      const current = (selectedOption || '').split(',').map((s) => s.trim()).filter(Boolean);
+      const next = current.includes(letter)
+        ? current.filter((l) => l !== letter)
+        : [...current, letter];
+      next.sort();
+      setSelectedOption(next.length ? next.join(',') : null);
+    } else {
+      setSelectedOption(letter);
+    }
+  };
+
   // -- Submit answer --
   const handleSubmit = useCallback(() => {
     if (!selectedOption || !currentQuestion || hasSubmitted) return;
 
-    const isCorrect = selectedOption === currentQuestion.correct_answer;
+    const normAns = (s: string) => (s || '').split(',').map((x) => x.trim()).filter(Boolean).sort().join(',');
+    const isCorrect = normAns(selectedOption) === normAns(currentQuestion.correct_answer);
     const newAnswers = [...answers];
     newAnswers[currentIndex] = {
       questionId: currentQuestion.id,
@@ -995,13 +1019,22 @@ export default function Quiz() {
                     </button>
                   </div>
 
+                  {/* Multi-select hint */}
+                  {currentQuestion.type === 'multiple_select' && (
+                    <div className="mb-4 px-4 py-2 rounded-md bg-[rgba(0,212,255,0.07)] border border-[rgba(0,212,255,0.25)] text-[#00d4ff] text-xs font-body">
+                      Mehrfachauswahl: Bitte wähle genau {currentQuestion.correct_answer.split(',').length} Antwortoptionen aus.
+                    </div>
+                  )}
+
                   {/* Answer Options */}
                   <div className="space-y-3">
                     {currentQuestion.options.map((option, idx) => {
-                      const letters = ['A', 'B', 'C', 'D', 'E'];
+                      const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
                       const letter = letters[idx] || String.fromCharCode(65 + idx);
-                      const isSelected = selectedOption === letter;
-                      const isCorrect = letter === currentQuestion.correct_answer;
+                      const selectedList = (selectedOption || '').split(',').map((s) => s.trim()).filter(Boolean);
+                      const correctList = (currentQuestion.correct_answer || '').split(',').map((s) => s.trim()).filter(Boolean);
+                      const isSelected = selectedList.includes(letter);
+                      const isCorrect = correctList.includes(letter);
                       const isWrongSelected = hasSubmitted && isSelected && !isCorrect;
 
                       let optionClass = 'bg-[#111d2e] border-[#1a2d45]';
@@ -1024,7 +1057,7 @@ export default function Quiz() {
                           initial={{ opacity: 0, x: -10 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: idx * 0.06, duration: 0.3 }}
-                          onClick={() => !hasSubmitted && setSelectedOption(letter)}
+                          onClick={() => !hasSubmitted && handleOptionSelect(letter)}
                           disabled={hasSubmitted}
                           className={`w-full flex items-center gap-4 p-4 rounded-[6px] border text-left transition-all duration-200 hover:border-[#00d4ff] hover:bg-[rgba(0,212,255,0.05)] disabled:cursor-default ${optionClass}`}
                         >

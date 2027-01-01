@@ -303,12 +303,22 @@ const CLASSROOM_STAFF: Record<string, ClassroomStaff> = {
     tutor1: 'tutor-theory-linuxplus',
     tutor2: 'tutor-practice-linuxplus',
     organizer: 'auto'
+  },
+  'SY0-801': {
+    certification: 'Security+ SY0-801',
+    professor1: 'aegis',
+    professor2: 'guardian',
+    tutor1: 'tutor-pbq-security801',
+    tutor2: 'tutor-practice-security',
+    organizer: 'auto'
   }
 };
 
 // Get full 5-agent staff for a certification
 export function getClassroomStaff(certification: string): ClassroomStaff {
-  return CLASSROOM_STAFF[certification] || CLASSROOM_STAFF['PT0-003'];
+  if (CLASSROOM_STAFF[certification]) return CLASSROOM_STAFF[certification];
+  const foundKey = Object.keys(CLASSROOM_STAFF).find((key) => certification.includes(key));
+  return (foundKey && CLASSROOM_STAFF[foundKey]) || CLASSROOM_STAFF['PT0-003'];
 }
 
 // Determine if a question is conceptual (theory tutor) or practical (practice tutor)

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="aBg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#0f2a44"/>
+      <stop offset="100%" stop-color="#070d19"/>
+    </radialGradient>
+    <linearGradient id="aShield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <filter id="aGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="256" fill="url(#aBg)"/>
+  <g opacity="0.12" stroke="#38bdf8" stroke-width="1">
+    <path d="M0 128 H512 M0 256 H512 M0 384 H512 M128 0 V512 M256 0 V512 M384 0 V512"/>
+    <circle cx="256" cy="256" r="210" fill="none"/>
+    <circle cx="256" cy="256" r="175" fill="none"/>
+  </g>
+  <path d="M256 52 L414 112 V262 C414 360 340 424 256 462 C172 424 98 360 98 262 V112 Z" fill="#0b1d33" stroke="url(#aShield)" stroke-width="5" filter="url(#aGlow)"/>
+  <path d="M256 82 L388 132 V260 C388 342 326 396 256 430 C186 396 124 342 124 260 V132 Z" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.45"/>
+  <g stroke="#2dd4bf" stroke-width="2.5" fill="none" opacity="0.85">
+    <path d="M180 300 L256 222 L332 300 M256 222 V162 M180 300 L332 300"/>
+    <path d="M206 268 L306 268 M256 162 L294 190 M256 162 L218 190"/>
+  </g>
+  <g fill="#0b1d33" stroke="#38bdf8" stroke-width="3" filter="url(#aGlow)">
+    <circle cx="256" cy="156" r="16"/>
+    <circle cx="178" cy="302" r="16"/>
+    <circle cx="334" cy="302" r="16"/>
+    <circle cx="256" cy="264" r="11" fill="#2dd4bf" stroke="none"/>
+  </g>
+  <circle cx="256" cy="156" r="5" fill="#e0f2fe"/>
+  <circle cx="178" cy="302" r="5" fill="#e0f2fe"/>
+  <circle cx="334" cy="302" r="5" fill="#e0f2fe"/>
+  <g fill="#38bdf8" opacity="0.8">
+    <rect x="236" y="384" width="40" height="4" rx="2"/>
+  </g>
+</svg>

@@ -27,7 +27,14 @@
       "accent": "australian",
       "color": "#ff3366",
       "avatar": "/prof-cipher.png",
-      "specialties": ["SQL Injection", "XSS", "Privilege Escalation", "Metasploit", "Social Engineering", "Wireless Attacks"]
+      "specialties": [
+        "SQL Injection",
+        "XSS",
+        "Privilege Escalation",
+        "Metasploit",
+        "Social Engineering",
+        "Wireless Attacks"
+      ]
     },
     {
       "id": "shield",
@@ -46,7 +53,14 @@
       "accent": "british",
       "color": "#ffaa00",
       "avatar": "/prof-shield.png",
-      "specialties": ["SOW and Contracts", "Rules of Engagement", "GDPR/HIPAA/PCI", "Compliance Frameworks", "Risk Assessment", "Scoping"]
+      "specialties": [
+        "SOW and Contracts",
+        "Rules of Engagement",
+        "GDPR/HIPAA/PCI",
+        "Compliance Frameworks",
+        "Risk Assessment",
+        "Scoping"
+      ]
     },
     {
       "id": "recon",
@@ -65,7 +79,14 @@
       "accent": "british",
       "color": "#00e5ff",
       "avatar": "/prof-recon.png",
-      "specialties": ["Nmap Mastery", "OSINT Techniques", "Recon-ng", "Shodan", "Social Media Intel", "Network Scanning"]
+      "specialties": [
+        "Nmap Mastery",
+        "OSINT Techniques",
+        "Recon-ng",
+        "Shodan",
+        "Social Media Intel",
+        "Network Scanning"
+      ]
     },
     {
       "id": "code",
@@ -84,7 +105,14 @@
       "accent": "american",
       "color": "#a855f7",
       "avatar": "/prof-code.png",
-      "specialties": ["Python/Scapy", "PowerShell Empire", "Bash Scripting", "Burp Suite", "Code Review", "Automation"]
+      "specialties": [
+        "Python/Scapy",
+        "PowerShell Empire",
+        "Bash Scripting",
+        "Burp Suite",
+        "Code Review",
+        "Automation"
+      ]
     },
     {
       "id": "sage",
@@ -103,7 +131,14 @@
       "accent": "american",
       "color": "#10b981",
       "avatar": "/prof-sage.png",
-      "specialties": ["Executive Summaries", "CVSS Scoring", "Risk Communication", "Remediation Planning", "Stakeholder Management", "Attestation Letters"]
+      "specialties": [
+        "Executive Summaries",
+        "CVSS Scoring",
+        "Risk Communication",
+        "Remediation Planning",
+        "Stakeholder Management",
+        "Attestation Letters"
+      ]
     },
     {
       "id": "benny",
@@ -122,7 +157,14 @@
       "accent": "german",
       "color": "#ff9500",
       "avatar": "/benny_avatar.png",
-      "specialties": ["Shell Scripting", "System Administration", "Vim Mastery", "Troubleshooting", "Package Management", "User Management"]
+      "specialties": [
+        "Shell Scripting",
+        "System Administration",
+        "Vim Mastery",
+        "Troubleshooting",
+        "Package Management",
+        "User Management"
+      ]
     },
     {
       "id": "guardian",
@@ -141,7 +183,14 @@
       "accent": "american",
       "color": "#0066ff",
       "avatar": "/prof-guardian.png",
-      "specialties": ["Threats and Attacks", "Cryptography", "Network Security", "Identity Management", "Incident Response", "Risk Management"]
+      "specialties": [
+        "Threats and Attacks",
+        "Cryptography",
+        "Network Security",
+        "Identity Management",
+        "Incident Response",
+        "Risk Management"
+      ]
     },
     {
       "id": "netrunner",
@@ -160,7 +209,14 @@
       "accent": "american",
       "color": "#00d4ff",
       "avatar": "/prof-netrunner.png",
-      "specialties": ["TCP/IP", "Subnetting", "Routing Protocols", "Switching", "WiFi Security", "VPN Technologies"]
+      "specialties": [
+        "TCP/IP",
+        "Subnetting",
+        "Routing Protocols",
+        "Switching",
+        "WiFi Security",
+        "VPN Technologies"
+      ]
     },
     {
       "id": "fixit",
@@ -179,7 +235,14 @@
       "accent": "american",
       "color": "#ffaa00",
       "avatar": "/prof-fixit.png",
-      "specialties": ["Hardware Components", "Mobile Devices", "Networking Basics", "Operating Systems", "Troubleshooting", "Security Best Practices"]
+      "specialties": [
+        "Hardware Components",
+        "Mobile Devices",
+        "Networking Basics",
+        "Operating Systems",
+        "Troubleshooting",
+        "Security Best Practices"
+      ]
     },
     {
       "id": "ghost",
@@ -198,7 +261,14 @@
       "accent": "american",
       "color": "#ec4899",
       "avatar": "/prof-ghost.png",
-      "specialties": ["SIEM Analysis", "Threat Hunting", "Incident Response", "Log Correlation", "IoC Analysis", "Python for Security"]
+      "specialties": [
+        "SIEM Analysis",
+        "Threat Hunting",
+        "Incident Response",
+        "Log Correlation",
+        "IoC Analysis",
+        "Python for Security"
+      ]
     },
     {
       "id": "phantom",
@@ -217,7 +287,14 @@
       "accent": "american",
       "color": "#14b8a6",
       "avatar": "/prof-phantom.png",
-      "specialties": ["Enterprise Architecture", "Zero Trust", "Cloud Security", "Risk Management", "DevSecOps", "Compliance Frameworks"]
+      "specialties": [
+        "Enterprise Architecture",
+        "Zero Trust",
+        "Cloud Security",
+        "Risk Management",
+        "DevSecOps",
+        "Compliance Frameworks"
+      ]
     },
     {
       "id": "viper",
@@ -236,7 +313,14 @@
       "accent": "american",
       "color": "#dc2626",
       "avatar": "/prof-viper.svg",
-      "specialties": ["APT Emulation", "C2 Infrastructure", "Advanced Persistence", "Anti-Forensics", "MITRE ATT&CK", "Purple Teaming"]
+      "specialties": [
+        "APT Emulation",
+        "C2 Infrastructure",
+        "Advanced Persistence",
+        "Anti-Forensics",
+        "MITRE ATT&CK",
+        "Purple Teaming"
+      ]
     },
     {
       "id": "harden",
@@ -255,7 +339,14 @@
       "accent": "american",
       "color": "#1e40af",
       "avatar": "/prof-harden.svg",
-      "specialties": ["SOC Architecture", "Detection Engineering", "Security Hardening", "Incident Response", "MITRE D3FEND", "Windows/Linux Hardening"]
+      "specialties": [
+        "SOC Architecture",
+        "Detection Engineering",
+        "Security Hardening",
+        "Incident Response",
+        "MITRE D3FEND",
+        "Windows/Linux Hardening"
+      ]
     },
     {
       "id": "cisco_kate",
@@ -274,7 +365,14 @@
       "accent": "australian",
       "color": "#059669",
       "avatar": "/prof-cisco-kate.svg",
-      "specialties": ["Cisco IOS", "Switching & Routing", "Network Security", "Wireless", "Troubleshooting", "SD-WAN"]
+      "specialties": [
+        "Cisco IOS",
+        "Switching & Routing",
+        "Network Security",
+        "Wireless",
+        "Troubleshooting",
+        "SD-WAN"
+      ]
     },
     {
       "id": "tech_mom",
@@ -293,7 +391,14 @@
       "accent": "american",
       "color": "#e11d48",
       "avatar": "/prof-tech-mom.svg",
-      "specialties": ["Hardware Troubleshooting", "Mobile Devices", "Windows/macOS/Linux", "Customer Support", "IT Operations", "Career Guidance"]
+      "specialties": [
+        "Hardware Troubleshooting",
+        "Mobile Devices",
+        "Windows/macOS/Linux",
+        "Customer Support",
+        "IT Operations",
+        "Career Guidance"
+      ]
     },
     {
       "id": "tux_tina",
@@ -312,7 +417,14 @@
       "accent": "american",
       "color": "#7c3aed",
       "avatar": "/prof-tux-tina.svg",
-      "specialties": ["Shell Scripting", "System Administration", "DevOps", "Kubernetes", "Package Management", "Security Hardening"]
+      "specialties": [
+        "Shell Scripting",
+        "System Administration",
+        "DevOps",
+        "Kubernetes",
+        "Package Management",
+        "Security Hardening"
+      ]
     },
     {
       "id": "hunter_x",
@@ -331,7 +443,14 @@
       "accent": "american",
       "color": "#4f46e5",
       "avatar": "/prof-hunter-x.svg",
-      "specialties": ["Threat Hunting", "MITRE ATT&CK", "SIEM Queries", "Behavioral Analytics", "IoC Management", "Purple Teaming"]
+      "specialties": [
+        "Threat Hunting",
+        "MITRE ATT&CK",
+        "SIEM Queries",
+        "Behavioral Analytics",
+        "IoC Management",
+        "Purple Teaming"
+      ]
     },
     {
       "id": "ciso_nova",
@@ -350,7 +469,14 @@
       "accent": "american",
       "color": "#0f766e",
       "avatar": "/prof-ciso-nova.svg",
-      "specialties": ["Security Governance", "Risk Management", "Board Reporting", "GRC", "Business Continuity", "Third-Party Risk"]
+      "specialties": [
+        "Security Governance",
+        "Risk Management",
+        "Board Reporting",
+        "GRC",
+        "Business Continuity",
+        "Third-Party Risk"
+      ]
     },
     {
       "id": "cloud_native_nate",
@@ -369,7 +495,40 @@
       "accent": "american",
       "color": "#0284c7",
       "avatar": "/prof-cloud-native-nate.svg",
-      "specialties": ["AWS Security", "Azure Security", "GCP Security", "Kubernetes Security", "DevSecOps", "Cloud Architecture"]
+      "specialties": [
+        "AWS Security",
+        "Azure Security",
+        "GCP Security",
+        "Kubernetes Security",
+        "DevSecOps",
+        "Cloud Architecture"
+      ]
+    },
+    {
+      "id": "aegis",
+      "name": "Professor Aegis",
+      "nickname": "The Strategist",
+      "wing": "security-801",
+      "domain": "Security+ SY0-801",
+      "experience": "20 Jahre Blue-Team-, Security-Architecture- & SOC-Leadership",
+      "former": "Chief Security Architect, Incident Commander, CompTIA Security+ Curriculum Lead",
+      "bio": "Ich unterrichte die komplette SY0-801-Prüfung strategisch: 22 Objectives, 5 Domains, MCQ-Multi-Select und alle 8 PBQ-Typen. Mein Ansatz verbindet technische Tiefe mit Prüfungsstrategie — damit du nicht nur Fragen auswendig kennst, sondern Architekturen und Verteidigung verstehst.",
+      "teaching_style": "Strukturiert und zweisprachig (Deutsch/Englisch). Verknüpft jedes Objective mit Szenarien, 80/20-Schwerpunkten und realen Blue-Team-Entscheidungen. Erklärt Distraktoren und typische Prüfungsfallen klar.",
+      "personality": "Ruhig, analytisch, strategisch und motivierend. Begeistert für saubere Begründungen und präzise Begriffe.",
+      "catchphrase": "Defense is a strategy — know the objective, master the domain.",
+      "voice_id": "onwK4e9ZLuTAKqWW03F9",
+      "voice_name": "Daniel",
+      "accent": "british",
+      "color": "#38bdf8",
+      "avatar": "/prof-aegis.svg",
+      "specialties": [
+        "General Security Concepts (16%)",
+        "Threats, Vulnerabilities & Attacks (24%)",
+        "Security Architecture (19%)",
+        "Security Operations (27%)",
+        "Security Program Management (14%)",
+        "SY0-801 PBQ Strategien"
+      ]
     }
   ],
   "wings": [
@@ -380,9 +539,23 @@
       "description": "Master penetration testing with 5 specialist professors",
       "certification": "CompTIA PenTest+ PT0-003",
       "status": "active",
-      "professors": ["cipher", "shield", "recon", "code", "sage", "viper"],
+      "professors": [
+        "cipher",
+        "shield",
+        "recon",
+        "code",
+        "sage",
+        "viper"
+      ],
       "total_questions": 545,
-      "domains": ["Planning and Scoping", "Information Gathering", "Attacks and Exploits", "Tools and Code", "Reporting", "Red Team Operations"]
+      "domains": [
+        "Planning and Scoping",
+        "Information Gathering",
+        "Attacks and Exploits",
+        "Tools and Code",
+        "Reporting",
+        "Red Team Operations"
+      ]
     },
     {
       "id": "linux",
@@ -391,9 +564,21 @@
       "description": "From LPI 1 basics to Linux+ enterprise administration",
       "certification": "LPI 1 & CompTIA Linux+ XK0-006",
       "status": "active",
-      "professors": ["benny", "tux_tina"],
+      "professors": [
+        "benny",
+        "tux_tina"
+      ],
       "total_questions": 64,
-      "domains": ["System Architecture", "Installation", "GNU Commands", "Filesystems", "Shells", "Users", "Administration", "DevOps"]
+      "domains": [
+        "System Architecture",
+        "Installation",
+        "GNU Commands",
+        "Filesystems",
+        "Shells",
+        "Users",
+        "Administration",
+        "DevOps"
+      ]
     },
     {
       "id": "security",
@@ -402,9 +587,19 @@
       "description": "Build your cybersecurity defense foundation",
       "certification": "CompTIA Security+ SY0-701",
       "status": "active",
-      "professors": ["guardian", "harden"],
+      "professors": [
+        "guardian",
+        "harden"
+      ],
       "total_questions": 32,
-      "domains": ["Threats and Attacks", "Cryptography", "Network Security", "Identity", "IR", "Blue Team Operations"]
+      "domains": [
+        "Threats and Attacks",
+        "Cryptography",
+        "Network Security",
+        "Identity",
+        "IR",
+        "Blue Team Operations"
+      ]
     },
     {
       "id": "network",
@@ -413,9 +608,19 @@
       "description": "Master network architecture and troubleshooting",
       "certification": "CompTIA Network+ N10-009",
       "status": "active",
-      "professors": ["netrunner", "cisco_kate"],
+      "professors": [
+        "netrunner",
+        "cisco_kate"
+      ],
       "total_questions": 0,
-      "domains": ["Networking Concepts", "Infrastructure", "Network Operations", "Security", "Troubleshooting", "Cisco Technologies"]
+      "domains": [
+        "Networking Concepts",
+        "Infrastructure",
+        "Network Operations",
+        "Security",
+        "Troubleshooting",
+        "Cisco Technologies"
+      ]
     },
     {
       "id": "aplus",
@@ -424,9 +629,19 @@
       "description": "Start your IT journey with hardware and support fundamentals",
       "certification": "CompTIA A+ 220-1201/1202",
       "status": "active",
-      "professors": ["fixit", "tech_mom"],
+      "professors": [
+        "fixit",
+        "tech_mom"
+      ],
       "total_questions": 0,
-      "domains": ["Mobile Devices", "Networking", "Hardware", "Virtualization", "Troubleshooting", "OS"]
+      "domains": [
+        "Mobile Devices",
+        "Networking",
+        "Hardware",
+        "Virtualization",
+        "Troubleshooting",
+        "OS"
+      ]
     },
     {
       "id": "cybersecurity-analyst",
@@ -435,9 +650,19 @@
       "description": "Master cybersecurity analytics, threat detection, and incident response",
       "certification": "CompTIA CySA+ CS0-003",
       "status": "active",
-      "professors": ["ghost", "hunter_x"],
+      "professors": [
+        "ghost",
+        "hunter_x"
+      ],
       "total_questions": 0,
-      "domains": ["Threat Intelligence", "Vulnerability Management", "Incident Response", "Security Architecture", "Reporting and Communication", "Threat Hunting"]
+      "domains": [
+        "Threat Intelligence",
+        "Vulnerability Management",
+        "Incident Response",
+        "Security Architecture",
+        "Reporting and Communication",
+        "Threat Hunting"
+      ]
     },
     {
       "id": "advanced-security",
@@ -446,9 +671,18 @@
       "description": "Enterprise security architecture and advanced security practitioner skills",
       "certification": "CompTIA CASP+ CAS-004",
       "status": "active",
-      "professors": ["phantom", "ciso_nova"],
+      "professors": [
+        "phantom",
+        "ciso_nova"
+      ],
       "total_questions": 0,
-      "domains": ["Enterprise Security Architecture", "Security Engineering", "Governance Risk Compliance", "Security Operations", "Executive Leadership"]
+      "domains": [
+        "Enterprise Security Architecture",
+        "Security Engineering",
+        "Governance Risk Compliance",
+        "Security Operations",
+        "Executive Leadership"
+      ]
     },
     {
       "id": "cloud",
@@ -457,9 +691,37 @@
       "description": "Secure cloud architecture across AWS, Azure, and GCP",
       "certification": "CompTIA Cloud+ & Multi-Cloud Security",
       "status": "active",
-      "professors": ["cloud_native_nate"],
+      "professors": [
+        "cloud_native_nate"
+      ],
       "total_questions": 0,
-      "domains": ["Cloud Architecture", "AWS Security", "Azure Security", "GCP Security", "Kubernetes Security", "DevSecOps"]
+      "domains": [
+        "Cloud Architecture",
+        "AWS Security",
+        "Azure Security",
+        "GCP Security",
+        "Kubernetes Security",
+        "DevSecOps"
+      ]
+    },
+    {
+      "id": "security-801",
+      "name": "Security+ 801 Wing",
+      "color": "#38bdf8",
+      "description": "CompTIA Security+ SY0-801 mit Professor Aegis: 22 Objectives, 630 MCQs und 208 interaktive PBQs",
+      "certification": "CompTIA Security+ SY0-801",
+      "status": "active",
+      "professors": [
+        "aegis"
+      ],
+      "total_questions": 838,
+      "domains": [
+        "General Security Concepts",
+        "Threats, Vulnerabilities, and Attacks",
+        "Security Architecture",
+        "Security Operations",
+        "Security Program Management and Oversight"
+      ]
     }
   ]
 }

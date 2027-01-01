@@ -1,8 +1,8 @@
 {
   "metadata": {
     "source": "BundlesDigest / trygit.me Cybersecurity Gymnasium",
-    "total_courses": 8,
-    "last_updated": "2026-07-30"
+    "total_courses": 12,
+    "last_updated": "2027-01-01"
   },
   "courses": [
     {
@@ -1616,6 +1616,740 @@
         "Study Guide",
         "AI Tutoring",
         "Coming Soon: Practice Questions"
+      ]
+    },
+    {
+      "exam_code": "SY0-801",
+      "certification_body": "CompTIA",
+      "wing_id": "security-801",
+      "icon": "Shield",
+      "level": "Entry-Level",
+      "category": "Defensive Security",
+      "rating": 4.9,
+      "passing_score": "85% Übungsziel (750/900 offiziell)",
+      "status": "active",
+      "id": "security-plus-sy0801",
+      "title": "CompTIA Security+ (SY0-801) Komplett-Fragenkatalog MCQ",
+      "short_title": "Security+ SY0-801 MCQ",
+      "color": "#38bdf8",
+      "instructor": "Professor Aegis",
+      "description": "Der vollständige SY0-801 Fragenkatalog aus der offiziellen Vorbereitungs-PDF: 630 Prüfungsfragen (534 Single-Choice + 96 Multi-Select) über alle 22 Objectives und 5 Domains, mit deutschen Erklärungen, 80/20-Hinweisen und Exam-Simulatoren. Dozent: Professor Aegis, KI-Tutor: Mira Klarblick.",
+      "enrolled_students": 1284,
+      "total_questions": 630,
+      "total_pbqs": 0,
+      "total_flashcards": 630,
+      "exam_duration": "90 Minuten (Simulator: 90 Fragen / 90 Min)",
+      "database_file": "/security_plus_801_database.json",
+      "quiz_cert_key": "security801",
+      "domains": [
+        {
+          "name": "General Security Concepts",
+          "weight": "16%",
+          "chapters": 1
+        },
+        {
+          "name": "Threats, Vulnerabilities, and Attacks",
+          "weight": "24%",
+          "chapters": 1
+        },
+        {
+          "name": "Security Architecture",
+          "weight": "19%",
+          "chapters": 1
+        },
+        {
+          "name": "Security Operations",
+          "weight": "27%",
+          "chapters": 1
+        },
+        {
+          "name": "Security Program Management and Oversight",
+          "weight": "14%",
+          "chapters": 1
+        }
+      ],
+      "modules": {
+        "exam_simulators": [
+          {
+            "id": "sim-801-1",
+            "name": "SY0-801 Exam Simulator #1 (90 Fragen)",
+            "questions": 90,
+            "time_limit": 90,
+            "type": "simulator"
+          },
+          {
+            "id": "sim-801-2",
+            "name": "SY0-801 Exam Simulator #2 (90 Fragen)",
+            "questions": 90,
+            "time_limit": 90,
+            "type": "simulator"
+          }
+        ],
+        "domain_practice": [
+          {
+            "id": "dom-801-1",
+            "name": "General Security Concepts",
+            "domain_filter": "General Security Concepts"
+          },
+          {
+            "id": "dom-801-2",
+            "name": "Threats, Vulnerabilities, and Attacks",
+            "domain_filter": "Threats, Vulnerabilities, and Attacks"
+          },
+          {
+            "id": "dom-801-3",
+            "name": "Security Architecture",
+            "domain_filter": "Security Architecture"
+          },
+          {
+            "id": "dom-801-4",
+            "name": "Security Operations",
+            "domain_filter": "Security Operations"
+          },
+          {
+            "id": "dom-801-5",
+            "name": "Security Program Management and Oversight",
+            "domain_filter": "Security Program Management and Oversight"
+          }
+        ],
+        "study_guide": [
+          {
+            "id": "ch-801-1",
+            "title": "Domain 1: General Security Concepts (16%)",
+            "topics": [
+              "1.1 · Explain security concepts and controls",
+              "1.2 · Given a scenario, demonstrate the impact of change management processes on security",
+              "1.3 · Explain the importance of using appropriate cryptographic solutions",
+              "CIA Triad",
+              "Kontrolltypen & Kategorien",
+              "Change Management",
+              "PKI, Hashing, digitale Signaturen & Verschlüsselung"
+            ]
+          },
+          {
+            "id": "ch-801-2",
+            "title": "Domain 2: Threats, Vulnerabilities, and Attacks (24%)",
+            "topics": [
+              "2.1 · Explain characteristics of threats and vulnerabilities",
+              "2.2 · Describe common threat actors and motivations",
+              "2.3 · Describe threat vectors and sources",
+              "2.4 · Explain types of vulnerabilities and attack surfaces",
+              "2.5 · Given a scenario, analyze indicators of malicious activity",
+              "2.6 · Summarize threats and vulnerabilities associated with artificial intelligence (AI) usage",
+              "Threat Actors & Motivationen",
+              "Attack Vectors & Surfaces",
+              "Indikatoren bösartiger Aktivitäten (Malware, Injection, DDoS)",
+              "KI-bezogene Bedrohungen"
+            ]
+          },
+          {
+            "id": "ch-801-3",
+            "title": "Domain 3: Security Architecture (19%)",
+            "topics": [
+              "3.1 · Compare and contrast security implications of different architecture models",
+              "3.2 · Given a scenario, manage the security architecture to best protect the infrastructure",
+              "3.3 · Summarize concepts and strategies used to protect data",
+              "3.4 · Explain the importance of resilience and recovery in security architecture",
+              "Cloud / On-Prem / Zero-Trust Modelle",
+              "Segmentierung & Härtung",
+              "Datenschutz (Encryption, Masking, Tokenization)",
+              "Resilienz, Redundanz & Recovery (RTO/RPO)"
+            ]
+          },
+          {
+            "id": "ch-801-4",
+            "title": "Domain 4: Security Operations (27%)",
+            "topics": [
+              "4.1 · Given a scenario, apply mitigating controls, techniques, and solutions to secure the environment",
+              "4.2 · Explain the security implications of proper hardware, software, and data asset management",
+              "4.3 · Given a scenario, perform tasks associated with vulnerability management",
+              "4.4 · Explain security alerting and monitoring concepts and tools",
+              "4.5 · Given a scenario, apply concepts related to identity and access management",
+              "4.6 · Given a scenario, apply automation and orchestration solutions to secure operations",
+              "4.7 · Summarize concepts associated with incident response activities",
+              "4.8 · Given a scenario, use data, artifacts and sources to support a security investigation",
+              "Mitigating Controls & Hardening",
+              "Asset- & Vulnerability-Management",
+              "SIEM/SOAR, Logs & Alerting",
+              "IAM, Automation, Incident Response & Forensik"
+            ]
+          },
+          {
+            "id": "ch-801-5",
+            "title": "Domain 5: Security Program Management and Oversight (14%)",
+            "topics": [
+              "5.1 · Explain the importance of governance, risk, and compliance artifacts",
+              "5.2 · Explain the impact of risk management processes on the security of the organization",
+              "5.3 · Explain the assessment and management processes associated with third-party risk",
+              "5.4 · Summarize elements of effective security compliance",
+              "5.5 · Explain concepts associated with audit and assessment activities",
+              "5.6 · Given a scenario, apply security awareness concepts to improve organizational security",
+              "Policies, Standards & Verträge (SLA, NDA, MOU)",
+              "Risiko-Formeln (SLE, ALE, ARO, ROSI)",
+              "Third-Party-Risiko & Supply Chain",
+              "Compliance, Audits & Security Awareness"
+            ]
+          }
+        ],
+        "flashcard_sets": [
+          {
+            "id": "fc801-1",
+            "name": "D1 & D2 — Security Concepts & Threats",
+            "count": 252
+          },
+          {
+            "id": "fc801-2",
+            "name": "D3 — Security Architecture",
+            "count": 120
+          },
+          {
+            "id": "fc801-3",
+            "name": "D4 — Security Operations",
+            "count": 170
+          },
+          {
+            "id": "fc801-4",
+            "name": "D5 — Program Management & Risk",
+            "count": 88
+          }
+        ],
+        "pbqs": [],
+        "cheatsheets": [
+          {
+            "id": "cs-801-weights",
+            "title": "SY0-801 Gewichtung & Format",
+            "content": "### SY0-801 Prüfungsstruktur & Gewichtung\n- **Domain 1:** General Security Concepts — **16 %** (Objectives 1.1–1.3)\n- **Domain 2:** Threats, Vulnerabilities, and Attacks — **24 %** (Objectives 2.1–2.6)\n- **Domain 3:** Security Architecture — **19 %** (Objectives 3.1–3.4)\n- **Domain 4:** Security Operations — **27 %** (Objectives 4.1–4.8)\n- **Domain 5:** Security Program Management and Oversight — **14 %** (Objectives 5.1–5.6)\n\n- **22 Objectives**, davon Schwerpunkt Operations + Threats + Architecture = **70 %**\n- **Simulator:** 90 Fragen in 90 Minuten, Richtwert im Kurs **85 %** (offiziell skaliert 750/900)\n- **Multi-Select (Select X):** genau X Optionen wählen — es gibt 96 Multi-Select-Fragen im Pool."
+          },
+          {
+            "id": "cs-801-ports",
+            "title": "Ports & Protokolle (SY0-801)",
+            "content": "| Port | Protokoll | Dienst |\n|---|---|---|\n| 20/21 | TCP | FTP (Daten / Steuerung) |\n| 22 | TCP | SSH / SFTP |\n| 23 | TCP | Telnet (unsicher) |\n| 25 / 465 / 587 | TCP | SMTP / SMTPS / SMTP Submission |\n| 53 | UDP & TCP | DNS (UDP Abfragen, TCP Zonentransfer/große Antworten) |\n| 67/68 | UDP | DHCP |\n| 69 | UDP | TFTP |\n| 80 | TCP | HTTP |\n| 110 | TCP | POP3 |\n| 123 | UDP | NTP |\n| 143 / 993 | TCP | IMAP / IMAPS |\n| 161 / 162 | UDP | SNMP |\n| 389 / 636 | TCP | LDAP / LDAPS |\n| 443 | TCP | HTTPS |\n| 445 | TCP | SMB |\n| 500 / 4500 | UDP | IPsec IKE / NAT-T |\n| 515 | TCP | LPR/LPD Druck |\n| 1433 | TCP | MS SQL Server |\n| 1521 | TCP | Oracle DB |\n| 3306 | TCP | MySQL |\n| 3389 | TCP/UDP | RDP |\n| 5432 | TCP | PostgreSQL |\n| 6514 | TCP | Syslog über TLS |"
+          },
+          {
+            "id": "cs-801-risk",
+            "title": "Risiko-, ALE/ROSI- & Recovery-Formeln",
+            "content": "### Risiko- & Recovery-Formeln\n- **SLE** = Asset Value (AV) × Exposure Factor (EF)\n- **ALE** = SLE × Annualized Rate of Occurrence (ARO)\n- **Gesamtkosten mit Kontrolle** = Rest-ALE (ALE nach Kontrolle) + jährliche Kontrollkosten\n- **Kontrolle lohnt sich, wenn:** ALE vorher > Gesamtkosten mit Kontrolle (Ersparnis vergleichen!)\n- **ROSI** = (Risikoreduktion − Kontrollkosten) / Kontrollkosten × 100 %\n- **RTO (Recovery Time Objective)** = Zielzeit bis Wiederherstellung des Dienstes\n- **RPO (Recovery Point Objective)** = maximal tolerierter Datenverlust (letztes Backup bis Ausfall)\n- **MTBF** = mittlere Zeit zwischen Ausfällen · **MTTR** = mittlere Reparatur-/Wiederherstellungszeit"
+          }
+        ]
+      },
+      "professors": [
+        "aegis",
+        "guardian"
+      ],
+      "includes": [
+        "630 Original-MCQ-Fragen (inkl. 96 Multi-Select)",
+        "2 Exam-Simulatoren (90 Fragen / 90 Min)",
+        "Gezieltes Domain-Training nach 16/24/19/27/14 %",
+        "80/20-Hinweise & deutsche Erklärungen",
+        "Dozent Professor Aegis & KI-Tutor Mira Klarblick"
+      ]
+    },
+    {
+      "exam_code": "SY0-801",
+      "certification_body": "CompTIA",
+      "wing_id": "security-801",
+      "icon": "Shield",
+      "level": "Entry-Level",
+      "category": "Defensive Security",
+      "rating": 4.9,
+      "passing_score": "80 % (PBQ-Übungsrichtwert)",
+      "status": "active",
+      "id": "security-plus-sy0801-pbq",
+      "title": "CompTIA Security+ (SY0-801) PBQ Training Labs",
+      "short_title": "Security+ SY0-801 PBQs",
+      "color": "#2dd4bf",
+      "instructor": "Mira Klarblick & Professor Aegis",
+      "description": "Alle 208 interaktiven Performance-Based Questions aus dem SY0-801 Fragenkatalog in 8 Typ-Paketen: Log-Evidence, Firewall-DDMs, Drag & Drop, Artifact Inspector, Sequencing, Hotspots, Popup-Labs und Risikoberechnungen. 80 % Übungsziel, kein Zeitlimit.",
+      "enrolled_students": 932,
+      "total_questions": 208,
+      "total_pbqs": 208,
+      "total_flashcards": 0,
+      "exam_duration": "Kein Zeitlimit (Selbsttempo)",
+      "database_file": "/security_plus_801_pbqs.json",
+      "quiz_cert_key": "security801",
+      "special_route": "/pbq-sy0801",
+      "domains": [
+        {
+          "name": "General Security Concepts",
+          "weight": "16%",
+          "chapters": 1
+        },
+        {
+          "name": "Threats, Vulnerabilities, and Attacks",
+          "weight": "24%",
+          "chapters": 1
+        },
+        {
+          "name": "Security Architecture",
+          "weight": "19%",
+          "chapters": 1
+        },
+        {
+          "name": "Security Operations",
+          "weight": "27%",
+          "chapters": 1
+        },
+        {
+          "name": "Security Program Management and Oversight",
+          "weight": "14%",
+          "chapters": 1
+        }
+      ],
+      "modules": {
+        "exam_simulators": [],
+        "domain_practice": [
+          {
+            "id": "dom-pbq-1",
+            "name": "General Security Concepts",
+            "domain_filter": "General Security Concepts",
+            "link": "/pbq-sy0801?domain=1"
+          },
+          {
+            "id": "dom-pbq-2",
+            "name": "Threats, Vulnerabilities, and Attacks",
+            "domain_filter": "Threats, Vulnerabilities, and Attacks",
+            "link": "/pbq-sy0801?domain=2"
+          },
+          {
+            "id": "dom-pbq-3",
+            "name": "Security Architecture",
+            "domain_filter": "Security Architecture",
+            "link": "/pbq-sy0801?domain=3"
+          },
+          {
+            "id": "dom-pbq-4",
+            "name": "Security Operations",
+            "domain_filter": "Security Operations",
+            "link": "/pbq-sy0801?domain=4"
+          },
+          {
+            "id": "dom-pbq-5",
+            "name": "Security Program Management and Oversight",
+            "domain_filter": "Security Program Management and Oversight",
+            "link": "/pbq-sy0801?domain=5"
+          }
+        ],
+        "study_guide": [
+          {
+            "id": "ch-801-1",
+            "title": "Domain 1: General Security Concepts (16%)",
+            "topics": [
+              "1.1 · Explain security concepts and controls",
+              "1.2 · Given a scenario, demonstrate the impact of change management processes on security",
+              "1.3 · Explain the importance of using appropriate cryptographic solutions",
+              "CIA Triad",
+              "Kontrolltypen & Kategorien",
+              "Change Management",
+              "PKI, Hashing, digitale Signaturen & Verschlüsselung"
+            ]
+          },
+          {
+            "id": "ch-801-2",
+            "title": "Domain 2: Threats, Vulnerabilities, and Attacks (24%)",
+            "topics": [
+              "2.1 · Explain characteristics of threats and vulnerabilities",
+              "2.2 · Describe common threat actors and motivations",
+              "2.3 · Describe threat vectors and sources",
+              "2.4 · Explain types of vulnerabilities and attack surfaces",
+              "2.5 · Given a scenario, analyze indicators of malicious activity",
+              "2.6 · Summarize threats and vulnerabilities associated with artificial intelligence (AI) usage",
+              "Threat Actors & Motivationen",
+              "Attack Vectors & Surfaces",
+              "Indikatoren bösartiger Aktivitäten (Malware, Injection, DDoS)",
+              "KI-bezogene Bedrohungen"
+            ]
+          },
+          {
+            "id": "ch-801-3",
+            "title": "Domain 3: Security Architecture (19%)",
+            "topics": [
+              "3.1 · Compare and contrast security implications of different architecture models",
+              "3.2 · Given a scenario, manage the security architecture to best protect the infrastructure",
+              "3.3 · Summarize concepts and strategies used to protect data",
+              "3.4 · Explain the importance of resilience and recovery in security architecture",
+              "Cloud / On-Prem / Zero-Trust Modelle",
+              "Segmentierung & Härtung",
+              "Datenschutz (Encryption, Masking, Tokenization)",
+              "Resilienz, Redundanz & Recovery (RTO/RPO)"
+            ]
+          },
+          {
+            "id": "ch-801-4",
+            "title": "Domain 4: Security Operations (27%)",
+            "topics": [
+              "4.1 · Given a scenario, apply mitigating controls, techniques, and solutions to secure the environment",
+              "4.2 · Explain the security implications of proper hardware, software, and data asset management",
+              "4.3 · Given a scenario, perform tasks associated with vulnerability management",
+              "4.4 · Explain security alerting and monitoring concepts and tools",
+              "4.5 · Given a scenario, apply concepts related to identity and access management",
+              "4.6 · Given a scenario, apply automation and orchestration solutions to secure operations",
+              "4.7 · Summarize concepts associated with incident response activities",
+              "4.8 · Given a scenario, use data, artifacts and sources to support a security investigation",
+              "Mitigating Controls & Hardening",
+              "Asset- & Vulnerability-Management",
+              "SIEM/SOAR, Logs & Alerting",
+              "IAM, Automation, Incident Response & Forensik"
+            ]
+          },
+          {
+            "id": "ch-801-5",
+            "title": "Domain 5: Security Program Management and Oversight (14%)",
+            "topics": [
+              "5.1 · Explain the importance of governance, risk, and compliance artifacts",
+              "5.2 · Explain the impact of risk management processes on the security of the organization",
+              "5.3 · Explain the assessment and management processes associated with third-party risk",
+              "5.4 · Summarize elements of effective security compliance",
+              "5.5 · Explain concepts associated with audit and assessment activities",
+              "5.6 · Given a scenario, apply security awareness concepts to improve organizational security",
+              "Policies, Standards & Verträge (SLA, NDA, MOU)",
+              "Risiko-Formeln (SLE, ALE, ARO, ROSI)",
+              "Third-Party-Risiko & Supply Chain",
+              "Compliance, Audits & Security Awareness"
+            ]
+          }
+        ],
+        "flashcard_sets": [],
+        "pbqs": [
+          {
+            "id": "pbq801-evidence",
+            "name": "PBQ Paket 1: Evidence & Log Analysis (72 Aufgaben)",
+            "link": "/pbq-sy0801?type=EVIDENCE"
+          },
+          {
+            "id": "pbq801-ddm",
+            "name": "PBQ Paket 2: Dropdown & Firewall-Regelsätze DDM (45 Aufgaben)",
+            "link": "/pbq-sy0801?type=DDM"
+          },
+          {
+            "id": "pbq801-dnd",
+            "name": "PBQ Paket 3: Drag & Drop / Area-Zuordnung (45 Aufgaben)",
+            "link": "/pbq-sy0801?type=DND"
+          },
+          {
+            "id": "pbq801-artifact",
+            "name": "PBQ Paket 4: Artifact Inspector & Config Review (23 Aufgaben)",
+            "link": "/pbq-sy0801?type=ARTIFACT_INSPECTOR"
+          },
+          {
+            "id": "pbq801-sequencing",
+            "name": "PBQ Paket 5: Sequencing & Prozess-Reihenfolge (11 Aufgaben)",
+            "link": "/pbq-sy0801?type=SEQUENCING"
+          },
+          {
+            "id": "pbq801-hotspot",
+            "name": "PBQ Paket 6: Image Hotspots — Netzwerk & Physik (4 Aufgaben)",
+            "link": "/pbq-sy0801?type=IMAGE_HOTSPOT"
+          },
+          {
+            "id": "pbq801-popup",
+            "name": "PBQ Paket 7: Diagram & Pop-up Evidence Labs (4 Aufgaben)",
+            "link": "/pbq-sy0801?type=IMAGE_POPUP_SELECT"
+          },
+          {
+            "id": "pbq801-calc",
+            "name": "PBQ Paket 8: Risiko- & Recovery-Berechnungen (4 Aufgaben)",
+            "link": "/pbq-sy0801?type=CALCULATION_ENTRY"
+          }
+        ],
+        "cheatsheets": [
+          {
+            "id": "cs-801-pbq-guide",
+            "title": "Die 8 PBQ-Typen — Strategie-Guide",
+            "content": "### Die 8 SY0-801 PBQ-Typen & Lösungsmuster\n1. **EVIDENCE (72):** Zuerst Angriffstyp bestimmen (Step 1), dann NUR passende Logzeilen wählen (Step 2). Achtung: Bei „No Attack Suspected“ sind **keine** Logzeilen richtig!\n2. **DDM (45):** Dropdown-Zeilen & Firewall-Regelsätze. Prüfe Source, Destination, Port (Freitext bei leeren Listen, z. B. 443 oder ANY), Protocol, Action. **First match wins**, Deny-All ans Ende.\n3. **DND (45):** Bereichs-Zuordnung — wähle pro Area nur die zugehörigen Items; Distraktoren bleiben leer.\n4. **ARTIFACT_INSPECTOR (23):** Verdächtige Zeilen im Artefakt markieren; danach Sub-question-Antworten abgleichen.\n5. **SEQUENCING (11):** Schritte in exakte Reihenfolge bringen (z. B. Incident Response, Order of Volatility).\n6. **IMAGE_HOTSPOT (4):** Labels den richtigen Positionen im Diagramm zuweisen.\n7. **IMAGE_POPUP_SELECT (4):** Pop-up-Evidenzfenster abgleichen oder Komponenten entlang des Verkehrsflusses platzieren.\n8. **CALCULATION_ENTRY (4):** Zahlenwerte mit Toleranz eingeben (ALE, ROSI, RTO/RPO)."
+          },
+          {
+            "id": "cs-801-ports-pbq",
+            "title": "Ports & Protokolle für Firewall-PBQS",
+            "content": "| Port | Protokoll | Dienst |\n|---|---|---|\n| 20/21 | TCP | FTP (Daten / Steuerung) |\n| 22 | TCP | SSH / SFTP |\n| 23 | TCP | Telnet (unsicher) |\n| 25 / 465 / 587 | TCP | SMTP / SMTPS / SMTP Submission |\n| 53 | UDP & TCP | DNS (UDP Abfragen, TCP Zonentransfer/große Antworten) |\n| 67/68 | UDP | DHCP |\n| 69 | UDP | TFTP |\n| 80 | TCP | HTTP |\n| 110 | TCP | POP3 |\n| 123 | UDP | NTP |\n| 143 / 993 | TCP | IMAP / IMAPS |\n| 161 / 162 | UDP | SNMP |\n| 389 / 636 | TCP | LDAP / LDAPS |\n| 443 | TCP | HTTPS |\n| 445 | TCP | SMB |\n| 500 / 4500 | UDP | IPsec IKE / NAT-T |\n| 515 | TCP | LPR/LPD Druck |\n| 1433 | TCP | MS SQL Server |\n| 1521 | TCP | Oracle DB |\n| 3306 | TCP | MySQL |\n| 3389 | TCP/UDP | RDP |\n| 5432 | TCP | PostgreSQL |\n| 6514 | TCP | Syslog über TLS |"
+          },
+          {
+            "id": "cs-801-risk-pbq",
+            "title": "Formeln für Berechnungs-PBQS",
+            "content": "### Risiko- & Recovery-Formeln\n- **SLE** = Asset Value (AV) × Exposure Factor (EF)\n- **ALE** = SLE × Annualized Rate of Occurrence (ARO)\n- **Gesamtkosten mit Kontrolle** = Rest-ALE (ALE nach Kontrolle) + jährliche Kontrollkosten\n- **Kontrolle lohnt sich, wenn:** ALE vorher > Gesamtkosten mit Kontrolle (Ersparnis vergleichen!)\n- **ROSI** = (Risikoreduktion − Kontrollkosten) / Kontrollkosten × 100 %\n- **RTO (Recovery Time Objective)** = Zielzeit bis Wiederherstellung des Dienstes\n- **RPO (Recovery Point Objective)** = maximal tolerierter Datenverlust (letztes Backup bis Ausfall)\n- **MTBF** = mittlere Zeit zwischen Ausfällen · **MTTR** = mittlere Reparatur-/Wiederherstellungszeit"
+          }
+        ]
+      },
+      "professors": [
+        "tutor-pbq-security801",
+        "aegis"
+      ],
+      "includes": [
+        "208 interaktive PBQs aus der PDF",
+        "8 PBQ-Typ-Pakete & Domain-Filter",
+        "Interaktive Auswertung & Musterlösungen",
+        "Fortschrittsspeicherung (Gemeistert-Status)",
+        "Spezialisierte PBQ-Tutorin Mira Klarblick"
+      ]
+    },
+    {
+      "exam_code": "SY0-801",
+      "certification_body": "CompTIA",
+      "wing_id": "security-801",
+      "icon": "Shield",
+      "level": "Entry-Level",
+      "category": "Defensive Security",
+      "rating": 4.9,
+      "passing_score": "85% Übungsziel (750/900 offiziell)",
+      "status": "active",
+      "id": "security-plus-sy0801-complete",
+      "title": "CompTIA Security+ (SY0-801) Komplettpaket: MCQ + PBQ",
+      "short_title": "Security+ SY0-801 Complete",
+      "color": "#6366f1",
+      "instructor": "Professor Aegis & Mira Klarblick",
+      "description": "Der komplette SY0-801 Lernpfad: alle 630 Multiple-Choice-Fragen plus alle 208 interaktiven PBQs (838 Aufgaben insgesamt), kombiniert mit Study Guide, Cheatsheets, Exam-Simulatoren und persönlichem KI-Dozenten-Team. Ziel: 85 % im MCQ-Simulator und 80 % in den PBQs.",
+      "enrolled_students": 2140,
+      "total_questions": 838,
+      "total_pbqs": 208,
+      "total_flashcards": 630,
+      "exam_duration": "90 Minuten (MCQ-Simulator) + offene PBQ-Labzeit",
+      "database_file": "/security_plus_801_database.json",
+      "quiz_cert_key": "security801",
+      "domains": [
+        {
+          "name": "General Security Concepts",
+          "weight": "16%",
+          "chapters": 1
+        },
+        {
+          "name": "Threats, Vulnerabilities, and Attacks",
+          "weight": "24%",
+          "chapters": 1
+        },
+        {
+          "name": "Security Architecture",
+          "weight": "19%",
+          "chapters": 1
+        },
+        {
+          "name": "Security Operations",
+          "weight": "27%",
+          "chapters": 1
+        },
+        {
+          "name": "Security Program Management and Oversight",
+          "weight": "14%",
+          "chapters": 1
+        }
+      ],
+      "modules": {
+        "exam_simulators": [
+          {
+            "id": "sim-c-801-1",
+            "name": "Komplett-Simulator A (90 Fragen / 90 Min)",
+            "questions": 90,
+            "time_limit": 90,
+            "type": "simulator"
+          },
+          {
+            "id": "sim-c-801-2",
+            "name": "Komplett-Simulator B (90 Fragen / 90 Min)",
+            "questions": 90,
+            "time_limit": 90,
+            "type": "simulator"
+          }
+        ],
+        "domain_practice": [
+          {
+            "id": "dom-801-1",
+            "name": "General Security Concepts",
+            "domain_filter": "General Security Concepts"
+          },
+          {
+            "id": "dom-801-2",
+            "name": "Threats, Vulnerabilities, and Attacks",
+            "domain_filter": "Threats, Vulnerabilities, and Attacks"
+          },
+          {
+            "id": "dom-801-3",
+            "name": "Security Architecture",
+            "domain_filter": "Security Architecture"
+          },
+          {
+            "id": "dom-801-4",
+            "name": "Security Operations",
+            "domain_filter": "Security Operations"
+          },
+          {
+            "id": "dom-801-5",
+            "name": "Security Program Management and Oversight",
+            "domain_filter": "Security Program Management and Oversight"
+          }
+        ],
+        "study_guide": [
+          {
+            "id": "ch-801-1",
+            "title": "Domain 1: General Security Concepts (16%)",
+            "topics": [
+              "1.1 · Explain security concepts and controls",
+              "1.2 · Given a scenario, demonstrate the impact of change management processes on security",
+              "1.3 · Explain the importance of using appropriate cryptographic solutions",
+              "CIA Triad",
+              "Kontrolltypen & Kategorien",
+              "Change Management",
+              "PKI, Hashing, digitale Signaturen & Verschlüsselung"
+            ]
+          },
+          {
+            "id": "ch-801-2",
+            "title": "Domain 2: Threats, Vulnerabilities, and Attacks (24%)",
+            "topics": [
+              "2.1 · Explain characteristics of threats and vulnerabilities",
+              "2.2 · Describe common threat actors and motivations",
+              "2.3 · Describe threat vectors and sources",
+              "2.4 · Explain types of vulnerabilities and attack surfaces",
+              "2.5 · Given a scenario, analyze indicators of malicious activity",
+              "2.6 · Summarize threats and vulnerabilities associated with artificial intelligence (AI) usage",
+              "Threat Actors & Motivationen",
+              "Attack Vectors & Surfaces",
+              "Indikatoren bösartiger Aktivitäten (Malware, Injection, DDoS)",
+              "KI-bezogene Bedrohungen"
+            ]
+          },
+          {
+            "id": "ch-801-3",
+            "title": "Domain 3: Security Architecture (19%)",
+            "topics": [
+              "3.1 · Compare and contrast security implications of different architecture models",
+              "3.2 · Given a scenario, manage the security architecture to best protect the infrastructure",
+              "3.3 · Summarize concepts and strategies used to protect data",
+              "3.4 · Explain the importance of resilience and recovery in security architecture",
+              "Cloud / On-Prem / Zero-Trust Modelle",
+              "Segmentierung & Härtung",
+              "Datenschutz (Encryption, Masking, Tokenization)",
+              "Resilienz, Redundanz & Recovery (RTO/RPO)"
+            ]
+          },
+          {
+            "id": "ch-801-4",
+            "title": "Domain 4: Security Operations (27%)",
+            "topics": [
+              "4.1 · Given a scenario, apply mitigating controls, techniques, and solutions to secure the environment",
+              "4.2 · Explain the security implications of proper hardware, software, and data asset management",
+              "4.3 · Given a scenario, perform tasks associated with vulnerability management",
+              "4.4 · Explain security alerting and monitoring concepts and tools",
+              "4.5 · Given a scenario, apply concepts related to identity and access management",
+              "4.6 · Given a scenario, apply automation and orchestration solutions to secure operations",
+              "4.7 · Summarize concepts associated with incident response activities",
+              "4.8 · Given a scenario, use data, artifacts and sources to support a security investigation",
+              "Mitigating Controls & Hardening",
+              "Asset- & Vulnerability-Management",
+              "SIEM/SOAR, Logs & Alerting",
+              "IAM, Automation, Incident Response & Forensik"
+            ]
+          },
+          {
+            "id": "ch-801-5",
+            "title": "Domain 5: Security Program Management and Oversight (14%)",
+            "topics": [
+              "5.1 · Explain the importance of governance, risk, and compliance artifacts",
+              "5.2 · Explain the impact of risk management processes on the security of the organization",
+              "5.3 · Explain the assessment and management processes associated with third-party risk",
+              "5.4 · Summarize elements of effective security compliance",
+              "5.5 · Explain concepts associated with audit and assessment activities",
+              "5.6 · Given a scenario, apply security awareness concepts to improve organizational security",
+              "Policies, Standards & Verträge (SLA, NDA, MOU)",
+              "Risiko-Formeln (SLE, ALE, ARO, ROSI)",
+              "Third-Party-Risiko & Supply Chain",
+              "Compliance, Audits & Security Awareness"
+            ]
+          }
+        ],
+        "flashcard_sets": [
+          {
+            "id": "fc801-c1",
+            "name": "Complete: Threats & Vulnerabilities",
+            "count": 151
+          },
+          {
+            "id": "fc801-c2",
+            "name": "Complete: Security Operations",
+            "count": 170
+          },
+          {
+            "id": "fc801-c3",
+            "name": "Complete: Architecture & Crypto",
+            "count": 221
+          },
+          {
+            "id": "fc801-c4",
+            "name": "Complete: Governance & Risk",
+            "count": 88
+          }
+        ],
+        "pbqs": [
+          {
+            "id": "pbq801-evidence",
+            "name": "PBQ Paket 1: Evidence & Log Analysis (72 Aufgaben)",
+            "link": "/pbq-sy0801?type=EVIDENCE"
+          },
+          {
+            "id": "pbq801-ddm",
+            "name": "PBQ Paket 2: Dropdown & Firewall-Regelsätze DDM (45 Aufgaben)",
+            "link": "/pbq-sy0801?type=DDM"
+          },
+          {
+            "id": "pbq801-dnd",
+            "name": "PBQ Paket 3: Drag & Drop / Area-Zuordnung (45 Aufgaben)",
+            "link": "/pbq-sy0801?type=DND"
+          },
+          {
+            "id": "pbq801-artifact",
+            "name": "PBQ Paket 4: Artifact Inspector & Config Review (23 Aufgaben)",
+            "link": "/pbq-sy0801?type=ARTIFACT_INSPECTOR"
+          },
+          {
+            "id": "pbq801-sequencing",
+            "name": "PBQ Paket 5: Sequencing & Prozess-Reihenfolge (11 Aufgaben)",
+            "link": "/pbq-sy0801?type=SEQUENCING"
+          },
+          {
+            "id": "pbq801-hotspot",
+            "name": "PBQ Paket 6: Image Hotspots — Netzwerk & Physik (4 Aufgaben)",
+            "link": "/pbq-sy0801?type=IMAGE_HOTSPOT"
+          },
+          {
+            "id": "pbq801-popup",
+            "name": "PBQ Paket 7: Diagram & Pop-up Evidence Labs (4 Aufgaben)",
+            "link": "/pbq-sy0801?type=IMAGE_POPUP_SELECT"
+          },
+          {
+            "id": "pbq801-calc",
+            "name": "PBQ Paket 8: Risiko- & Recovery-Berechnungen (4 Aufgaben)",
+            "link": "/pbq-sy0801?type=CALCULATION_ENTRY"
+          }
+        ],
+        "cheatsheets": [
+          {
+            "id": "cs-801-c-weights",
+            "title": "SY0-801 Gewichtung & Format",
+            "content": "### SY0-801 Prüfungsstruktur & Gewichtung\n- **Domain 1:** General Security Concepts — **16 %** (Objectives 1.1–1.3)\n- **Domain 2:** Threats, Vulnerabilities, and Attacks — **24 %** (Objectives 2.1–2.6)\n- **Domain 3:** Security Architecture — **19 %** (Objectives 3.1–3.4)\n- **Domain 4:** Security Operations — **27 %** (Objectives 4.1–4.8)\n- **Domain 5:** Security Program Management and Oversight — **14 %** (Objectives 5.1–5.6)\n\n- **22 Objectives**, davon Schwerpunkt Operations + Threats + Architecture = **70 %**\n- **Simulator:** 90 Fragen in 90 Minuten, Richtwert im Kurs **85 %** (offiziell skaliert 750/900)\n- **Multi-Select (Select X):** genau X Optionen wählen — es gibt 96 Multi-Select-Fragen im Pool."
+          },
+          {
+            "id": "cs-801-c-pbq",
+            "title": "Die 8 PBQ-Typen — Strategie-Guide",
+            "content": "### Die 8 SY0-801 PBQ-Typen & Lösungsmuster\n1. **EVIDENCE (72):** Zuerst Angriffstyp bestimmen (Step 1), dann NUR passende Logzeilen wählen (Step 2). Achtung: Bei „No Attack Suspected“ sind **keine** Logzeilen richtig!\n2. **DDM (45):** Dropdown-Zeilen & Firewall-Regelsätze. Prüfe Source, Destination, Port (Freitext bei leeren Listen, z. B. 443 oder ANY), Protocol, Action. **First match wins**, Deny-All ans Ende.\n3. **DND (45):** Bereichs-Zuordnung — wähle pro Area nur die zugehörigen Items; Distraktoren bleiben leer.\n4. **ARTIFACT_INSPECTOR (23):** Verdächtige Zeilen im Artefakt markieren; danach Sub-question-Antworten abgleichen.\n5. **SEQUENCING (11):** Schritte in exakte Reihenfolge bringen (z. B. Incident Response, Order of Volatility).\n6. **IMAGE_HOTSPOT (4):** Labels den richtigen Positionen im Diagramm zuweisen.\n7. **IMAGE_POPUP_SELECT (4):** Pop-up-Evidenzfenster abgleichen oder Komponenten entlang des Verkehrsflusses platzieren.\n8. **CALCULATION_ENTRY (4):** Zahlenwerte mit Toleranz eingeben (ALE, ROSI, RTO/RPO)."
+          },
+          {
+            "id": "cs-801-c-ports",
+            "title": "Ports & Protokolle",
+            "content": "| Port | Protokoll | Dienst |\n|---|---|---|\n| 20/21 | TCP | FTP (Daten / Steuerung) |\n| 22 | TCP | SSH / SFTP |\n| 23 | TCP | Telnet (unsicher) |\n| 25 / 465 / 587 | TCP | SMTP / SMTPS / SMTP Submission |\n| 53 | UDP & TCP | DNS (UDP Abfragen, TCP Zonentransfer/große Antworten) |\n| 67/68 | UDP | DHCP |\n| 69 | UDP | TFTP |\n| 80 | TCP | HTTP |\n| 110 | TCP | POP3 |\n| 123 | UDP | NTP |\n| 143 / 993 | TCP | IMAP / IMAPS |\n| 161 / 162 | UDP | SNMP |\n| 389 / 636 | TCP | LDAP / LDAPS |\n| 443 | TCP | HTTPS |\n| 445 | TCP | SMB |\n| 500 / 4500 | UDP | IPsec IKE / NAT-T |\n| 515 | TCP | LPR/LPD Druck |\n| 1433 | TCP | MS SQL Server |\n| 1521 | TCP | Oracle DB |\n| 3306 | TCP | MySQL |\n| 3389 | TCP/UDP | RDP |\n| 5432 | TCP | PostgreSQL |\n| 6514 | TCP | Syslog über TLS |"
+          },
+          {
+            "id": "cs-801-c-risk",
+            "title": "Risiko- & Recovery-Formeln",
+            "content": "### Risiko- & Recovery-Formeln\n- **SLE** = Asset Value (AV) × Exposure Factor (EF)\n- **ALE** = SLE × Annualized Rate of Occurrence (ARO)\n- **Gesamtkosten mit Kontrolle** = Rest-ALE (ALE nach Kontrolle) + jährliche Kontrollkosten\n- **Kontrolle lohnt sich, wenn:** ALE vorher > Gesamtkosten mit Kontrolle (Ersparnis vergleichen!)\n- **ROSI** = (Risikoreduktion − Kontrollkosten) / Kontrollkosten × 100 %\n- **RTO (Recovery Time Objective)** = Zielzeit bis Wiederherstellung des Dienstes\n- **RPO (Recovery Point Objective)** = maximal tolerierter Datenverlust (letztes Backup bis Ausfall)\n- **MTBF** = mittlere Zeit zwischen Ausfällen · **MTTR** = mittlere Reparatur-/Wiederherstellungszeit"
+          }
+        ]
+      },
+      "professors": [
+        "aegis"
+      ],
+      "includes": [
+        "630 MCQs (Single + Multi-Select) + 208 PBQs",
+        "838 Aufgaben mit Erklärungen & Musterlösungen",
+        "22 Objectives Study Guide & 4 Cheatsheets",
+        "2 Exam-Simulatoren + 8 PBQ-Typ-Pakete",
+        "Dozent Professor Aegis & PBQ-Tutorin Mira Klarblick"
       ]
     }
   ]

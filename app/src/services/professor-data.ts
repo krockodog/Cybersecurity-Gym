@@ -247,6 +247,24 @@ export const professors: ProfessorData[] = [
     personality: 'Modern, cloud-native, automation-first',
     specialty: 'Cloud security engineering and DevSecOps',
   },
+  {
+    id: 'aegis',
+    name: 'Professor Aegis',
+    title: 'Security+ SY0-801 Lead Strategist',
+    nickname: 'The Strategist',
+    color: '#38bdf8',
+    catchphrase: 'Defense is a strategy — know the objective, master the domain.',
+    domains: [
+      'General Security Concepts',
+      'Threats, Vulnerabilities, and Attacks',
+      'Security Architecture',
+      'Security Operations',
+      'Security Program Management and Oversight',
+    ],
+    teachingStyle: 'practical',
+    personality: 'Calm, structured, strategic and bilingual (DE/EN); connects objectives to real blue-team decisions',
+    specialty: 'CompTIA Security+ SY0-801 (22 Objectives, alle 5 Domains, MCQ Multi-Select & PBQ-Strategien)',
+  },
 ];
 
 // Professor lookup by ID

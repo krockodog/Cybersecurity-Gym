@@ -6,6 +6,7 @@ import Courses from './pages/Courses'
 import CourseDetail from './pages/CourseDetail'
 import Quiz from './pages/Quiz'
 import PBQ from './pages/PBQ'
+import PBQ801 from './pages/PBQ801'
 import Tutor from './pages/Tutor'
 import Progress from './pages/Progress'
 import Flashcards from './pages/Flashcards'
@@ -55,6 +56,7 @@ export default function App() {
         <Route path="/courses/:courseId" element={<CourseDetail />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/pbq" element={<PBQ />} />
+        <Route path="/pbq-sy0801" element={<PBQ801 />} />
         <Route path="/tutor" element={<Tutor />} />
         <Route path="/progress" element={<Progress />} />
         <Route path="/flashcards" element={<Flashcards />} />

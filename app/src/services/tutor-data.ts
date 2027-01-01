@@ -250,6 +250,18 @@ export const tutors: TutorData[] = [
     specialties: ['AWS Labs', 'Azure Labs', 'IAM Configuration', 'Container Security'],
     teachingStyle: 'Platform-agnostic labs with real cloud console simulations.',
   },
+  {
+    id: 'tutor-pbq-security801',
+    name: 'Mira Klarblick',
+    title: 'Bilingual Concept & PBQ Tutor — Security+ SY0-801',
+    type: 'theory',
+    certification: 'SY0-801',
+    color: '#2dd4bf',
+    catchphrase: 'Lies das Artefakt Zeile für Zeile — die Evidenz lügt nicht.',
+    bio: 'Ich begleite dich durch alle 22 Security+ SY0-801 Objectives und die 8 PBQ-Typen. Ich erkläre dir auf Deutsch oder Englisch das Warum hinter jeder Kontrolle und zeige dir Schritt für Schritt, wie du Log-Analysen, Firewall-Regeln, Sequencing und Berechnungen sauber löst.',
+    specialties: ['SY0-801 Objectives 1.1–5.6', 'PBQ Evidence & Log Analysis', 'Firewall & DDM Regelsets', 'Risk & ALE/RTO/RPO Berechnungen', 'Bilingual DE/EN'],
+    teachingStyle: 'Bilingual Deutsch/Englisch, ruhig und strukturiert: Sokratische Leitfragen bei Konzepten, Zeilen-für-Zeilen-Analyse bei Artefakten und klare Lösungsschritte nach jedem Versuch.',
+  },
 ];
 
 // Get tutors for a specific certification
