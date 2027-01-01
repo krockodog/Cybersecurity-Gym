@@ -88,6 +88,7 @@ const WING_TABS = [
   { id: 'pentest', label: 'PenTest+', color: '#ff3366', icon: Crosshair },
   { id: 'linux', label: 'Linux', color: '#ff9500', icon: Terminal },
   { id: 'security', label: 'Security+', color: '#0066ff', icon: Shield },
+  { id: 'security-801', label: 'Security+ 801', color: '#38bdf8', icon: Shield },
   { id: 'network', label: 'Network+', color: '#00d4ff', icon: Wifi },
   { id: 'aplus', label: 'A+', color: '#ffaa00', icon: Wrench },
   { id: 'cybersecurity-analyst', label: 'CySA+', color: '#ec4899', icon: Search },

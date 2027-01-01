@@ -56,6 +56,7 @@ interface DomainPractice {
   id: string;
   name: string;
   domain_filter: string;
+  link?: string;
 }
 
 interface FlashcardSet {
@@ -67,6 +68,7 @@ interface FlashcardSet {
 interface PBQItem {
   id: string;
   name: string;
+  link?: string;
 }
 
 interface Cheatsheet {
@@ -504,7 +506,7 @@ export default function CourseDetail() {
                     </div>
                     {course.quiz_cert_key && (
                       <button
-                        onClick={() => navigate(`/quiz?cert=${course.quiz_cert_key}&mode=simulator`)}
+                        onClick={() => navigate(course.special_route || `/quiz?cert=${course.quiz_cert_key}&mode=simulator`)}
                         className="w-full flex items-center justify-center gap-2 py-2.5 rounded-lg font-body font-semibold text-sm transition-all duration-200 hover:brightness-110"
                         style={{ backgroundColor: course.color, color: '#fff' }}
                       >
@@ -539,7 +541,13 @@ export default function CourseDetail() {
                 {course.modules.domain_practice.map((dp, i) => (
                   <button
                     key={dp.id}
-                    onClick={() => course.quiz_cert_key && navigate(`/quiz?cert=${course.quiz_cert_key}&domain=${encodeURIComponent(dp.domain_filter)}`)}
+                    onClick={() => {
+                      if (dp.link) return navigate(dp.link);
+                      if (!course.quiz_cert_key) return;
+                      const base = course.special_route || `/quiz?cert=${course.quiz_cert_key}`;
+                      const sep = base.includes('?') ? '&' : '?';
+                      navigate(`${base}${sep}domain=${encodeURIComponent(dp.domain_filter)}`);
+                    }}
                     className="w-full flex items-center gap-4 p-4 rounded-xl border border-[#1a2d45] bg-[#0d1526] hover:border-[#2a4a6b] transition-all duration-200 text-left group"
                   >
                     <div
@@ -702,7 +710,7 @@ export default function CourseDetail() {
                 {course.modules.pbqs.map((pbq) => (
                   <button
                     key={pbq.id}
-                    onClick={() => navigate('/pbq')}
+                    onClick={() => navigate(pbq.link || '/pbq')}
                     className="flex items-center gap-4 p-4 rounded-xl border border-[#1a2d45] bg-[#0d1526] hover:border-[#ec4899] transition-all duration-200 text-left group"
                   >
                     <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-[#ec4899]/10 flex-shrink-0">

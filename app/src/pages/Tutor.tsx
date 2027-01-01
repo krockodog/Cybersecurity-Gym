@@ -5,8 +5,10 @@
 /* ─────────────────────────────────────────────────────────────────────────── */
 
 import { useState, useRef, useEffect, useCallback, useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SpeakerButton } from '../components/SpeakerButton';
+import { tutors as TUTOR_REGISTRY } from '../services/tutor-data';
 import {
   streamChat,
   createSystemPrompt,
@@ -348,8 +350,11 @@ function TypingIndicator() {
 
 export default function Tutor() {
   /* ── State ────────────────────────────────────────────────────── */
+  const [searchParams] = useSearchParams();
   const [professors, setProfessors] = useState<Professor[]>([]);
-  const [selectedProfessor, setSelectedProfessor] = useState<string>('cipher');
+  const [selectedProfessor, setSelectedProfessor] = useState<string>(
+    searchParams.get('professor') || 'cipher'
+  );
   const [selectedModel, setSelectedModel] = useState('llama3.2');
   const [messages, setMessages] = useState<Message[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
@@ -391,12 +396,37 @@ export default function Tutor() {
 
   const masteryPercent = useMemo(() => getOverallMastery(), [messages]);
 
+  // Respect ?professor= when it changes (e.g. navigating from a course or lab)
+  useEffect(() => {
+    const p = searchParams.get('professor');
+    if (p) setSelectedProfessor(p);
+  }, [searchParams]);
+
   /* ── Fetch professors.json on mount ───────────────────────────── */
   useEffect(() => {
+    const tutorProfessors: Professor[] = TUTOR_REGISTRY.map((t: any) => ({
+      id: t.id,
+      name: t.name,
+      nickname: t.type === 'theory' ? 'AI Concept Tutor' : 'AI Lab Tutor',
+      wing: 'tutors',
+      domain: t.title,
+      experience: `Spezialisiert auf ${t.certification}`,
+      former: 'trygit.me AI Tutoring Team',
+      bio: t.bio,
+      teaching_style: t.teachingStyle,
+      personality: 'Geduldig, klar und direkt.',
+      catchphrase: t.catchphrase,
+      voice_id: '',
+      voice_name: '',
+      accent: 'german',
+      color: t.color,
+      avatar: '',
+      specialties: t.specialties,
+    }));
     fetch('/professors.json')
       .then((r) => r.json())
       .then((data) => {
-        setProfessors(data.professors || []);
+        setProfessors([...(data.professors || []), ...tutorProfessors]);
         setProfessorDataLoaded(true);
       })
       .catch(() => {

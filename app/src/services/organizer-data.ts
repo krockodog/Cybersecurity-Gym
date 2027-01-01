@@ -95,11 +95,21 @@ export const organizers: OrganizerData[] = [
     triggers: ['Cloud concepts weak', 'Security controls missed', 'Architecture score low'],
     responsibilities: ['Multi-cloud lab rotation', 'Security control practice', 'Architecture reviews', 'Provider comparison drills'],
   },
+  {
+    id: 'organizer-security801',
+    name: 'Strategos 801',
+    certification: 'SY0-801',
+    color: '#38bdf8',
+    description: 'Steuert deine Security+ SY0-801 Vorbereitung über alle 5 Domains (16/24/19/27/14 %) und gleicht MCQ- und PBQ-Fortschritt ab.',
+    triggers: ['Domain 4 Score unter 75%', 'Multi-Select Fehlerquote hoch', 'PBQ-Paket offen', 'Simulation unter 85%'],
+    responsibilities: ['22-Objectives-Abdeckung prüfen', 'PBQ-Typen-Rotation planen', 'Multi-Select Übungen priorisieren', 'Aegis & Mira Coachings anstoßen'],
+  },
 ];
 
 // Get organizer for certification
 export function getOrganizerForCert(certification: string): OrganizerData | undefined {
-  return organizers.find((o) => o.certification === certification);
+  return organizers.find((o) => o.certification === certification)
+    || organizers.find((o) => certification.includes(o.certification));
 }
 
 // All organizer triggers as a flat list for the UI
